@@ -1,0 +1,33 @@
+# 의존성
+node_modules/
+
+# 빌드 결과, 캐시
+dist/
+.next/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# 테스트 결과
+coverage/
+
+# Privacy
+.env*
+!.env.example
+
+# 배포 도구
+.vercel/
+
+# 로그
+*.log
+
+# Claude Code
+.claude/settings.local.json
+.claude/hooks/.allow-src
+.claude/memo/
+
+# 에디터, OS
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
