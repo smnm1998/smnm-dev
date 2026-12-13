@@ -5,15 +5,26 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "check": "turbo run lint typecheck test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "26.x"
   },
   "devDependencies": {
+    "eslint": "10.17.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
     "prettier": "3.10.2",
     "turbo": "2.11.14",
     "typescript": "6.0.3"
+  },
+  "lint-staged": {
+    "*.{js,mjs,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yaml,yml,css}": "prettier --write"
   }
 }
