@@ -4,13 +4,14 @@
     "scripts": {
         "dev": "turbo run dev",
         "build": "turbo run build",
-        "check": "turbo run lint typescript test"
+        "check": "turbo run lint typecheck test"
     },
     "packageManager": "pnpm@12.29.0",
     "engines": {
         "node": "26.x"
     },
     "devDependencies": {
-        "turbo": "2.11.14"
+        "turbo": "2.11.14",
+        "typescript": "6.0.3"
     }
 }
