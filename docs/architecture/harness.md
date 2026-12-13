@@ -112,6 +112,6 @@ smnm-blog/
 | 단계 | 시점 | 구축할 것 |
 |---|---|---|
 | **0** | W0 | ✅ 완료: 폴더 구조, 기능 명세 템플릿, `/feature` · `/today` · `/review`, 메모 구조, 소스 작성 차단 hook, 비밀값 보호(deny + hook), CLAUDE.md 사실 기반 · 비밀값 원칙 |
-| **1** | 1주 차 초기 세팅 | 앱별 CLAUDE.md, `pnpm check`, CI, main push 차단 hook, PR 템플릿, `.gitignore`(`.claude/settings.local.json`, 허가 파일), ESLint `jest/no-focused-tests` · `jest/no-disabled-tests` |
+| **1** | 1주 차 초기 세팅 | 앱별 CLAUDE.md, `pnpm check`, CI, main push 차단 hook, PR 템플릿, `.gitignore`(`.claude/settings.local.json`, 허가 파일), ESLint 테스트 규칙(`@vitest/eslint-plugin`의 `.only` · `.skip` 금지) |
 | **2+** | 기능마다 | 명세 작성 → 개발 → `/review` → **반복되는 지적을 CLAUDE.md, lint 규칙, 테스트로 승격** |
 | **마지막** | 7주 차 | 하네스 자체를 회고: 무엇이 효과 있었고 무엇이 군더더기였는지 |
