@@ -11,7 +11,7 @@ Next.js(프론트) + NestJS(백엔드) + PostgreSQL(Prisma) 기반 개인 기술
 |---|---|
 | `docs/roadmap.md` | 주차별 목표 |
 | `docs/decisions.md` | 확정된 결정과 이유 (이력) |
-| `docs/ques-log.md` | `/ques` 질문 기록 (복습용) |
+| `docs/ques-log.md` | `/ques` 질문 기록 + `/review` 복습 질문 (다음 날 `/today`가 다시 물음) |
 | `docs/architecture/` | 기술 스택(`tech-stack.md`), 하네스 계획(`harness.md`) |
 | `docs/conventions/` | 코드 · API 규칙 (`api.md`: 응답, 에러, 페이지네이션) |
 | `docs/design/` | 디자인 방향, 토큰, 목업 피드백 (`direction.md`) |
