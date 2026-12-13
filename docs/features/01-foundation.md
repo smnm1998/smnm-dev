@@ -33,7 +33,7 @@
 
 ## 티켓
 위에서부터 순서대로 진행한다.
-- [ ] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check`
+- [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check`
 - [ ] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호
 - [ ] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크
 - [ ] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared`
@@ -62,7 +62,7 @@
 ## 01-1 모노레포
 **범위**
 - pnpm workspace, Turborepo, `.nvmrc`
-- `packages/config`: 공용 TypeScript(`strict`), ESLint, Prettier 설정
+- `packages/config`: 공용 TypeScript(`strict`), ESLint 설정. Prettier는 저장소 전체가 같은 모양을 쓰므로 루트 `.prettierrc`
 - husky + lint-staged: 커밋할 때 바뀐 파일만 린트와 포맷
 - `pnpm check` = lint + typecheck + test
 - README: 설치와 실행 순서
