@@ -1,6 +1,17 @@
 {
-    "name": "@repo/config",
-    "version": "0.0.0",
-    "private": true,
-    "type": "module"
+  "name": "@repo/config",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "type": "module",
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint-config-prettier": "10.2.0",
+    "typescript-eslint": "8.75.0"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0"
+  }
 }

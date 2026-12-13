@@ -1,17 +1,19 @@
 {
-    "name": "smnm-blog",
-    "private": true,
-    "scripts": {
-        "dev": "turbo run dev",
-        "build": "turbo run build",
-        "check": "turbo run lint typecheck test"
-    },
-    "packageManager": "pnpm@12.29.0",
-    "engines": {
-        "node": "26.x"
-    },
-    "devDependencies": {
-        "turbo": "2.11.14",
-        "typescript": "6.0.3"
-    }
+  "name": "smnm-blog",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check": "turbo run lint typecheck test",
+    "format": "prettier --write ."
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "26.x"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "6.0.3"
+  }
 }
