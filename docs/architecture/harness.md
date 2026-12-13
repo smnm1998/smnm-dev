@@ -63,7 +63,7 @@ smnm-blog/
 | `/feature <이름>` | ①②③ 설계 · 기능마다 | 명세 생성 → 큰 그림 받기 → 단점·대안 제시 후 멈춤 → 결정 후 명세 채움 + decisions 기록 → 티켓 분할 | ✅ |
 | `/today` | ④ 실행 · 매일 | 상태 읽기(memo · roadmap · 명세 · git) → 오늘 티켓과 단계별 커밋 계획 출력 → 확인 후 memo 기록 + 브랜치 생성 → 코드 초안 | ✅ |
 | `/ques <질문>` | ⑤ 타이핑 중 | 결론 먼저 · 줄 단위 설명 → ques-log에 티켓 ID와 함께 기록 | ✅ |
-| `/review` | ⑥ PR 전 | `pnpm check` → 수용 기준 대조 → 심각도별 리뷰 → 면접식 복습 → 규칙 승격 → 승인 후 push + PR 생성 | ✅ |
+| `/review` | ⑥ PR 전 | `pnpm check` → 수용 기준 대조 → 심각도별 리뷰 → 복습 질문과 답 기록(다음 날 `/today`가 질문만 다시 물음) → 규칙 승격 → 승인 후 push + PR 생성 | ✅ |
 | `/memo [키워드]` | 하루 마무리 · compact 전 | 스냅샷 생성(논의 맥락) → `index.md` 덮어쓰기(현재 상태, 오늘 할 일 진척) → 빠진 결정은 decisions에, 사용자 성향은 자동 메모리에 | ✅ |
 | ~~`/decide`~~ | – | 제외 (2026-12-11). 결정 기록은 `/feature`, `/review`, `/memo`가 나눠 맡음 | ❌ |
 
@@ -112,6 +112,6 @@ smnm-blog/
 | 단계 | 시점 | 구축할 것 |
 |---|---|---|
 | **0** | W0 | ✅ 완료: 폴더 구조, 기능 명세 템플릿, `/feature` · `/today` · `/review`, 메모 구조, 소스 작성 차단 hook, 비밀값 보호(deny + hook), CLAUDE.md 사실 기반 · 비밀값 원칙 |
-| **1** | 1주 차 초기 세팅 | 앱별 CLAUDE.md, `pnpm check`, CI, main push 차단 hook, PR 템플릿, `.gitignore`(`.claude/settings.local.json`, 허가 파일), ESLint `jest/no-focused-tests` · `jest/no-disabled-tests` |
+| **1** | 1주 차 초기 세팅 | 앱별 CLAUDE.md, `pnpm check`, CI, main push 차단 hook, PR 템플릿, `.gitignore`(`.claude/settings.local.json`, 허가 파일), ESLint 테스트 규칙(`@vitest/eslint-plugin`의 `.only` · `.skip` 금지) |
 | **2+** | 기능마다 | 명세 작성 → 개발 → `/review` → **반복되는 지적을 CLAUDE.md, lint 규칙, 테스트로 승격** |
 | **마지막** | 7주 차 | 하네스 자체를 회고: 무엇이 효과 있었고 무엇이 군더더기였는지 |

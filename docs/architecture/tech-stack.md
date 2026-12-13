@@ -23,7 +23,7 @@
 | 언어 | **TypeScript `strict`** | 공통 tsconfig는 `packages/config`에서 공유 |
 | 린트 · 포맷 | **ESLint(flat config) + Prettier** | 실무 표준 🔧 공용 설정 패키지 구성 |
 | Git hook | **husky + lint-staged** | 커밋 전에 바뀐 파일만 린트와 포맷 |
-| Node | **최신 LTS**, `.nvmrc`로 고정 | |
+| Node | **26 LTS**, `.nvmrc`로 고정 | 현재 최신 LTS, Vercel 기본값 |
 
 ```
 smnm-blog/
@@ -31,7 +31,7 @@ smnm-blog/
 │  ├─ web/          # Next (공개 페이지 + /write + /admin)
 │  └─ api/          # Nest
 ├─ packages/
-│  ├─ shared/       # API 요청/응답 타입, enum, 에러 코드 (tsup으로 빌드)
+│  ├─ shared/       # API 요청/응답 타입, enum, 에러 코드 (tsc로 빌드)
 │  └─ config/       # tsconfig, eslint, prettier 공용 설정
 ├─ docker-compose.yml   # 로컬 Postgres (개발용 + 테스트용)
 └─ turbo.json
@@ -79,7 +79,7 @@ smnm-blog/
 | 보안 | **helmet, CORS, `@nestjs/throttler`** | |
 | 이미지 | 🔧 **R2 presigned PUT** | `@aws-sdk/client-s3` |
 | 조회수 | **DB만 사용** (같은 날 같은 방문자는 중복 제거) | Redis는 하지 않음 |
-| 테스트 | **Jest**: 핵심 Service 단위 테스트(auth, post) + **실제 DB로 API E2E**(Supertest) | 테스트 전용 DB 컨테이너 |
+| 테스트 | **Vitest**(ESM): 핵심 Service 단위 테스트(auth, post) + **실제 DB로 API E2E**(Supertest) | 테스트 전용 DB 컨테이너 |
 
 ---
 
