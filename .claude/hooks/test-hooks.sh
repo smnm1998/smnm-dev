@@ -71,6 +71,31 @@ run_case 0 $E "Bash cat .env.example"                "$(bash_json "cat apps/api/
 run_case 0 $E "Bash process.env 사용"                "$(bash_json "node -e 'console.log(process.env.NODE_ENV)'")"
 run_case 0 $E "Bash dotenv 패키지 설치"              "$(bash_json "pnpm add dotenv")"
 
+M=block-main-push.sh
+echo "== $M"
+git -C "$P" init -q -b chore/01-2-ci   # 임시 폴더를 작업 브랜치에 있는 저장소로
+run_case 2 $M "origin main"                          "$(bash_json "git push origin main")"
+run_case 2 $M "force push main"                      "$(bash_json "git push -f origin main")"
+run_case 2 $M "HEAD:main"                            "$(bash_json "git push origin HEAD:main")"
+run_case 2 $M "+main (강제)"                         "$(bash_json "git push origin +main")"
+run_case 2 $M "refs/heads/main"                      "$(bash_json "git push origin HEAD:refs/heads/main")"
+run_case 2 $M ":main (원격 main 삭제)"               "$(bash_json "git push origin :main")"
+run_case 2 $M "따옴표 'main'"                        "$(bash_json "git push origin 'main'")"
+run_case 2 $M "git -C 경로 push origin main"         "$(bash_json "git -C apps/api push origin main")"
+run_case 2 $M "다른 명령 뒤 && push main"            "$(bash_json "pnpm check && git push origin main")"
+run_case 2 $M "--all"                                "$(bash_json "git push --all origin")"
+run_case 2 $M "--mirror"                             "$(bash_json "git push --mirror")"
+run_case 2 $M "깨진 JSON (fail-closed)"              'not json'
+run_case 0 $M "작업 브랜치 push"                     "$(bash_json "git push -u origin chore/01-2-ci")"
+run_case 0 $M "이름에 main이 들어간 브랜치"          "$(bash_json "git push origin feat/01-3-main-layout")"
+run_case 0 $M "작업 브랜치에서 대상 없이 push"       "$(bash_json "git push")"
+run_case 0 $M "push 아닌 git 명령 (main 언급)"       "$(bash_json "git switch main && git pull")"
+run_case 0 $M "PR 생성 (--base main)"                "$(bash_json "gh pr create --base main --title x")"
+run_case 0 $M "Bash 아닌 도구"                       "$(file_json Write "$P/docs/main.md")"
+git -C "$P" symbolic-ref HEAD refs/heads/main   # 커밋 없는 저장소라 switch 대신 HEAD를 직접 옮김
+run_case 2 $M "main에서 대상 없이 push"              "$(bash_json "git push")"
+run_case 2 $M "main에서 다른 브랜치 이름으로 push"   "$(bash_json "git push origin HEAD")"
+
 echo
 echo "결과: 통과 $pass / 실패 $fail"
 [ "$fail" -eq 0 ]

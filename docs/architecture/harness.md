@@ -23,7 +23,8 @@ smnm-blog/
 │  ├─ hooks/                    # ✅ hook 스크립트 (settings.json에는 경로만 등록)
 │  │  ├─ block-src-write.sh     #      소스 작성 차단
 │  │  ├─ protect-env.sh         #      비밀값 파일 보호
-│  │  └─ test-hooks.sh          #      hook 검증 (34 케이스)
+│  │  ├─ block-main-push.sh     #      main 직접 push 차단
+│  │  └─ test-hooks.sh          #      hook 검증 (54 케이스)
 │  └─ skills/                   # 슬래시 명령 하나 = 폴더 하나 (SKILL.md)
 │     ├─ ques/  memo/           #      ✅
 │     └─ feature/  today/  review/    # ✅ W0
@@ -81,7 +82,7 @@ smnm-blog/
 | **소스 작성 차단** `block-src-write.sh` (PreToolUse: Write, Edit, MultiEdit, NotebookEdit, Bash) | `apps/`, `packages/` 아래는 기본 차단(허용 목록 방식). 앱 루트 설정 파일(package.json, tsconfig*, \*.config.\*, Dockerfile 등)과 `packages/config/`만 통과. 예외는 사용자가 만드는 허가 파일 `.claude/hooks/.allow-src`. Claude가 Write나 Bash로 허가 파일을 만들려 하면 차단 | ✅ W0 |
 | **비밀값 보호 1겹** `permissions.deny` | 비밀값 파일 이름을 나열해서 Read를 막음. Read deny는 Edit/Write와 Bash의 cat · head · tail · sed · tee, 리다이렉션까지 막음 | ✅ W0 |
 | **비밀값 보호 2겹** `protect-env.sh` (PreToolUse: Read, Write, Edit, MultiEdit, NotebookEdit, Bash) | 비밀값 파일 계열 전체 차단(example 템플릿만 허용). Bash는 명령어 문자열에 해당 파일명이 있으면 차단 (`node -e` 등 deny가 인식하지 못하는 명령 보강) | ✅ W0 |
-| **main 직접 push 차단** (PreToolUse: Bash) | `git push ... main` 거부 (GitHub 브랜치 보호와 2중 장치) | W1 |
+| **main 직접 push 차단** `block-main-push.sh` (PreToolUse: Bash) | main을 가리키는 push(`origin main`, `HEAD:main`, `+main`, `:main` 등), `--all` / `--mirror`, main 브랜치에 있을 때의 모든 push를 거부. GitHub 브랜치 보호와 2중 장치. 판단 불가 시 차단 | ✅ W1 |
 | (선택) 세션 시작 시 현황 주입 (SessionStart) | `/today`와 겹치면 생략 | 보류 |
 
 **설계 원칙**
