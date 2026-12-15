@@ -2,6 +2,8 @@ name: CI
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -11,6 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 이 이름이 main 보호 규칙의 필수 검사로 등록됨. 바꾸면 Ruleset도 함께 바꿀 것
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
