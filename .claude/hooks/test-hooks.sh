@@ -92,6 +92,12 @@ run_case 0 $M "작업 브랜치에서 대상 없이 push"       "$(bash_json "gi
 run_case 0 $M "push 아닌 git 명령 (main 언급)"       "$(bash_json "git switch main && git pull")"
 run_case 0 $M "PR 생성 (--base main)"                "$(bash_json "gh pr create --base main --title x")"
 run_case 0 $M "Bash 아닌 도구"                       "$(file_json Write "$P/docs/main.md")"
+# 오탐 회귀 (2026-12-15): push와 main이 서로 다른 명령이나 줄에 있으면 통과
+run_case 0 $M "push 뒤 다른 명령에서 main"           "$(bash_json "git push origin dev && git switch main")"
+run_case 0 $M "여러 줄: 한 줄엔 git push, 다른 줄엔 main" "$(bash_json "$(printf 'python3 - <<E\n# 첫 push는 `git push -u`\n# PR + main push\nE')")"
+run_case 0 $M ".github 경로와 main"                  "$(bash_json "cat .github/workflows/ci.yml # push: branches: [main]")"
+run_case 2 $M "다른 명령 뒤 ; push main"             "$(bash_json "echo hi; git push origin main")"
+run_case 2 $M "여러 줄 중 실제 push main"            "$(bash_json "$(printf 'pnpm check\ngit push origin main')")"
 git -C "$P" symbolic-ref HEAD refs/heads/main   # 커밋 없는 저장소라 switch 대신 HEAD를 직접 옮김
 run_case 2 $M "main에서 대상 없이 push"              "$(bash_json "git push")"
 run_case 2 $M "main에서 다른 브랜치 이름으로 push"   "$(bash_json "git push origin HEAD")"

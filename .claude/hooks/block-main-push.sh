@@ -21,17 +21,21 @@ tool=$(printf '%s' "$input" | jq -r '.tool_name // empty' 2>/dev/null) \
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null) \
   || block "Bash 명령을 읽지 못했습니다 (fail-closed)."
 
-# git push가 없는 명령은 통과 (git -C 경로 push, git --no-pager push 같은 형태도 잡는다)
-printf '%s' "$cmd" | grep -Eq '(^|[^A-Za-z0-9_-])git([[:space:]]+[^[:space:];&|]+)*[[:space:]]+push([^A-Za-z0-9_-]|$)' || exit 0
+# git push 명령 부분만 뽑는다: "git [옵션...] push [인자...]"에서 ; & | 줄바꿈 전까지.
+# 명령의 다른 곳(다른 명령, 문서 내용 등)에 있는 main은 보지 않는다.
+# (git -C 경로 push, git --no-pager push 같은 형태도 잡는다)
+push_re='(^|[^A-Za-z0-9_.-])git([[:space:]]+[^[:space:];&|]+)*[[:space:]]+push([[:space:]][^;&|]*)?($|[;&|])'
+segments=$(printf '%s\n' "$cmd" | grep -oE "$push_re")
+[ -n "$segments" ] || exit 0
 
 # 1) main을 직접 가리킴: origin main, HEAD:main, +main, refs/heads/main, :main(원격 브랜치 삭제), 'main'
-main_ref="(^|[[:space:]:+'\"])(refs/heads/)?main(\$|[[:space:];&|)'\"])"
-if printf '%s' "$cmd" | grep -Eq "$main_ref"; then
+main_ref="(^|[[:space:]:+'\"])(refs/heads/)?main(\$|[[:space:];&|)'\"\`])"
+if printf '%s\n' "$segments" | grep -Eq "$main_ref"; then
   block "main으로 가는 push입니다. $MSG"
 fi
 
 # 2) 모든 브랜치를 한꺼번에 올리는 옵션
-if printf '%s' "$cmd" | grep -Eq '(^|[[:space:]])--(all|mirror)($|[[:space:]=;&|])'; then
+if printf '%s\n' "$segments" | grep -Eq '(^|[[:space:]])--(all|mirror)($|[[:space:]=;&|])'; then
   block "--all / --mirror는 main까지 올립니다. $MSG"
 fi
 

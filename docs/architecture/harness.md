@@ -24,7 +24,7 @@ smnm-blog/
 │  │  ├─ block-src-write.sh     #      소스 작성 차단
 │  │  ├─ protect-env.sh         #      비밀값 파일 보호
 │  │  ├─ block-main-push.sh     #      main 직접 push 차단
-│  │  └─ test-hooks.sh          #      hook 검증 (54 케이스)
+│  │  └─ test-hooks.sh          #      hook 검증 (59 케이스)
 │  └─ skills/                   # 슬래시 명령 하나 = 폴더 하나 (SKILL.md)
 │     ├─ ques/  memo/           #      ✅
 │     └─ feature/  today/  review/    # ✅ W0
