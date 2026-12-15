@@ -33,8 +33,8 @@
 
 ## 티켓
 위에서부터 순서대로 진행한다.
-- [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check`
-- [ ] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호
+- [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check` (PR #1)
+- [x] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호 (PR #2)
 - [ ] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크
 - [ ] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared`
 - [ ] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E
@@ -68,10 +68,10 @@
 - README: 설치와 실행 순서
 
 **수용 기준**
-- [ ] `pnpm check`가 통과한다
-- [ ] 일부러 만든 타입 오류와 린트 오류를 `pnpm check`가 각각 잡는다 (확인 후 되돌림)
-- [ ] 포맷이 어긋난 파일을 커밋하면 자동으로 정리된다
-- [ ] 변경 없이 `pnpm check`를 다시 실행하면 turbo 캐시를 쓴다
+- [x] `pnpm check`가 통과한다
+- [x] 일부러 만든 타입 오류와 린트 오류를 `pnpm check`가 각각 잡는다 (확인 후 되돌림)
+- [x] 포맷이 어긋난 파일을 커밋하면 자동으로 정리된다
+- [x] 변경 없이 `pnpm check`를 다시 실행하면 turbo 캐시를 쓴다
 
 **확인 필요**
 - ESLint 10과 `eslint-plugin-react`: 플러그인이 선언한 지원 범위는 9까지다. Next 공식 템플릿은 ESLint 10을 쓰므로 실제 동작은 `01-6`에서 확인한다
@@ -80,15 +80,15 @@
 
 ## 01-2 CI와 main 보호
 **범위**
-- GitHub Actions: PR마다 `pnpm check` → build
+- GitHub Actions: PR마다 `pnpm format:check` → `pnpm check` → `pnpm build`
 - PR 템플릿: 작업 내용 / 학습 포인트 / 테스트 / 스크린샷
 - `main` 보호 규칙: PR 필수, CI 통과 필수, force push 금지, squash merge만 허용
 - Claude용 hook: `main`으로 가는 push 차단. `test-hooks.sh`에 케이스 추가
 
 **수용 기준**
-- [ ] CI가 실패한 PR은 머지 버튼이 막힌다
-- [ ] 터미널에서 `main`에 직접 push하면 GitHub가 거절한다
-- [ ] `bash .claude/hooks/test-hooks.sh`가 새 케이스까지 모두 통과한다
+- [x] CI가 실패한 PR은 머지 버튼이 막힌다
+- [x] 터미널에서 `main`에 직접 push하면 GitHub가 거절한다
+- [x] `bash .claude/hooks/test-hooks.sh`가 새 케이스까지 모두 통과한다
 
 **주의**: 본인 PR은 본인이 승인할 수 없으므로 필수 승인 수는 0으로 둔다
 
@@ -119,6 +119,7 @@
 - E2E: `/health`
 
 **확인 필요**
+- `src` 밖의 TS 파일(`vitest.config.ts` 등)이 타입 기반 린트(`projectService`)에서 에러가 나는지
 - Vitest에서 데코레이터 메타데이터 기반 DI가 추가 설정 없이 동작하는지
 - E2E 설정 파일 이름은 `vitest.e2e.config.ts`로 한다. CLI 기본 이름 `vitest.config.e2e.ts`는 소스 작성 차단 hook의 허용 패턴(`*.config.ts`)에 맞지 않는다
 
@@ -222,6 +223,15 @@
 
 # 리뷰 · 회고
 `/review` 결과, 규칙(CLAUDE.md · lint · 테스트 · hook)으로 승격할 지적
+
+**승격 완료**
+- 검사 설정을 바꾸면 일부러 위반한 코드로 확인 → `CLAUDE.md` (`01-1`)
+- 커밋 hook을 건너뛴 포맷 → CI의 `pnpm format:check` (`01-1`에서 제안, `01-2`에서 구현)
+- PR 본문 형식을 PR 템플릿 하나로 → `/review` 7단계가 템플릿을 읽고 리뷰 결과만 추가 (`01-2`)
+
+**`01-2` 회고**
+- 실험용 커밋을 push하고 바로 되돌리면 `cancel-in-progress`가 실패 실행을 취소한다. 결과를 본 뒤에 되돌린다
+- 새 브랜치의 첫 push는 `-u`로 upstream을 연결해야 이후 `git push`가 동작한다
 
 **승격 후보**
 - 컴포넌트에 색상 코드를 직접 쓰지 않기 → ESLint 규칙 (`01-6`)
