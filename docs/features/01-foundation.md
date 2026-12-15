@@ -34,7 +34,7 @@
 ## 티켓
 위에서부터 순서대로 진행한다.
 - [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check` (PR #1)
-- [ ] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호
+- [x] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호 (PR #2)
 - [ ] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크
 - [ ] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared`
 - [ ] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E
@@ -86,9 +86,9 @@
 - Claude용 hook: `main`으로 가는 push 차단. `test-hooks.sh`에 케이스 추가
 
 **수용 기준**
-- [ ] CI가 실패한 PR은 머지 버튼이 막힌다
-- [ ] 터미널에서 `main`에 직접 push하면 GitHub가 거절한다
-- [ ] `bash .claude/hooks/test-hooks.sh`가 새 케이스까지 모두 통과한다
+- [x] CI가 실패한 PR은 머지 버튼이 막힌다
+- [x] 터미널에서 `main`에 직접 push하면 GitHub가 거절한다
+- [x] `bash .claude/hooks/test-hooks.sh`가 새 케이스까지 모두 통과한다
 
 **주의**: 본인 PR은 본인이 승인할 수 없으므로 필수 승인 수는 0으로 둔다
 
