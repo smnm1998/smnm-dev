@@ -6,6 +6,7 @@
     "build": "turbo run build",
     "check": "turbo run lint typecheck test",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "prepare": "husky"
   },
   "packageManager": "pnpm@12.29.0",
