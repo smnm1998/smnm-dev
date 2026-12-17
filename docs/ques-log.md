@@ -20,3 +20,4 @@
 
 ## 타이핑 중 질문
 
+- 2026-12-16 | 01-3 | apps/api/src/config/env.schema.ts | default, refine, transform, pipe가 JS/TS 기본 메서드인가? → 아니다. Zod 스키마 메서드. default=값 없으면 채움, refine=추가 검사(값 유지), transform=값 변환(타입도 바뀜), pipe=변환 결과를 다음 스키마로 다시 검사

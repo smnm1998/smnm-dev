@@ -17,6 +17,13 @@ pnpm check
 
 `pnpm check`는 린트, 타입 검사, 테스트를 한 번에 실행합니다.
 
+로컬에서 api를 실행하려면 환경변수 예시 파일을 복사합니다. 변수 설명은 예시 파일의 주석에 있습니다.
+
+```bash
+cp apps/api/.env.example apps/api/.env
+pnpm dev
+```
+
 ## 문서
 
 - [로드맵](docs/roadmap.md)

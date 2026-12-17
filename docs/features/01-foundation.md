@@ -51,7 +51,7 @@
 
 ## 미결정
 해당 티켓을 시작할 때 정한다.
-- [ ] `01-3` 환경변수 검증 도구: ★A zod (Nest 12 `ConfigModule`이 Standard Schema 지원) / B class-validator (DTO와 같은 도구)
+- [x] `01-3` 환경변수 검증 도구: **zod** (2026-12-16 결정, `decisions.md`)
 - [ ] `01-5` 헬스체크 구성: A `/health` 하나 / ★B `/health`(서버 생존)와 `/health/ready`(DB 연결) 분리
 - [ ] `01-7` 아직 없는 메뉴(Portfolio, Contact): ★A 페이지가 생길 때 메뉴에 추가 / B 처음부터 두고 준비 중 페이지로 연결
 
