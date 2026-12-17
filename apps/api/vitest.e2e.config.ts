@@ -4,5 +4,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     include: ["test/**/*.e2e-spec.ts"],
+    env: {
+      CORS_ORIGINS: "http://localhost:3000",
+    },
   },
 });
