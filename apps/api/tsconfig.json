@@ -1,0 +1,12 @@
+{
+  "extends": "@repo/config/tsconfig/base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "types": ["node"],
+    "outDir": "./dist",
+    "rootDir": ".",
+    "sourceMap": true
+  }
+}

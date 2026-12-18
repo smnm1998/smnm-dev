@@ -15,6 +15,17 @@
 | W6 | 1/18 ~ 1/24 | **운영 · 품질**: SEO(Metadata API, sitemap, robots, RSS, OG 이미지, JSON-LD), 백업(pg_dump → R2) + 복구 훈련, 반응형 · 접근성 점검, 로깅 확인 | 운영 감각 | v0.6.0 |
 | W7 | 1/25 ~ 1/31 | **마무리**: 포트폴리오, Contact, Playwright 시나리오 1~2개, 하네스 회고, 일정 버퍼 | 마무리 | v1.0.0 |
 
+## Node 기본기 학습 지점
+
+Nest가 가려주는 런타임 원리를 해당 기능을 만들 때 함께 익힌다. 각 명세의 "학습 포인트 · Node 기본기"에 구체적으로 적는다 (2026-12-15 추가).
+
+| 주차 | 기능 | Node 기본기 |
+|---|---|---|
+| W1 | Nest 뼈대, 예외 필터, Prisma | ESM과 CommonJS, `process.env`, 이벤트 루프 기초, 에러 전파와 `unhandledRejection`, 논블로킹 I/O, 종료 신호 |
+| W2 | Dockerfile, Railway 배포 | 컨테이너에서 PID 1과 신호 처리, graceful shutdown |
+| W3 | 인증 (토큰, 해시) | CPU 작업이 이벤트 루프를 막는 이유, libuv 스레드 풀, `crypto` 모듈 |
+| W6 | 백업 (pg_dump → R2) | `child_process`, 스트림 파이프라인과 backpressure |
+
 ## 운영 규칙
 
 - 주차가 끝날 때 `v0.x.0` 태그를 붙인다. 진척은 이 문서와 명세 체크박스로 관리한다 (GitHub Issues, Milestone 미사용).
