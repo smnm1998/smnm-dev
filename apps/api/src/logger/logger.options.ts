@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Options } from "pino-http";
-import { Env } from "../config/env.schema.js";
+import type { Env } from "../config/env.schema.js";
 
 const LEVEL_BY_ENV = {
   development: "debug",
