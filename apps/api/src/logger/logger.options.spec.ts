@@ -5,7 +5,7 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createPinoHttpOptions } from "./logger.options.js";
 
-// 운영 설정으로 로커를 붙인 서버. 로그는 배열에 모아 검사
+// 운영 설정으로 로거를 붙인 서버. 로그는 배열에 모아 검사
 function createLoggedServer() {
   const logs: string[] = [];
   const destination = new Writable({

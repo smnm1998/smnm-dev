@@ -35,7 +35,7 @@
 위에서부터 순서대로 진행한다.
 - [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check` (PR #1)
 - [x] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호 (PR #2)
-- [ ] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크
+- [x] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크 (PR #3, 후속 `chore/01-3-followup`)
 - [ ] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared`
 - [ ] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E
 - [ ] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 토글
@@ -104,9 +104,9 @@
 - `apps/api/CLAUDE.md`
 
 **수용 기준**
-- [ ] 필수 환경변수가 빠지면 어떤 값이 없는지 알려주고 서버가 뜨지 않는다
-- [ ] `GET /health`가 200을 반환한다
-- [ ] 로그에 `authorization`과 `cookie` 값이 남지 않는다
+- [x] 필수 환경변수가 빠지면 어떤 값이 없는지 알려주고 서버가 뜨지 않는다
+- [x] `GET /health`가 200을 반환한다
+- [x] 로그에 `authorization`과 `cookie` 값이 남지 않는다
 
 **API 계약**
 
@@ -231,11 +231,23 @@
 - 검사 설정을 바꾸면 일부러 위반한 코드로 확인 → `CLAUDE.md` (`01-1`)
 - 커밋 hook을 건너뛴 포맷 → CI의 `pnpm format:check` (`01-1`에서 제안, `01-2`에서 구현)
 - PR 본문 형식을 PR 템플릿 하나로 → `/review` 7단계가 템플릿을 읽고 리뷰 결과만 추가 (`01-2`)
+- 테스트의 `.only` / `.skip` 금지 → `@vitest/eslint-plugin`, 둘 다 에러 (`01-3`)
+- api 작업 규칙(`.js` 확장자, `import type` 기준, `ConfigService`, `setupApp()`, 테스트 짝 맞추기) → `apps/api/CLAUDE.md` (`01-3`)
+- `import type` 누락(3번 반복) → `apps/api/tsconfig.json`의 `verbatimModuleSyntax` (`01-3`). ESLint `consistent-type-imports`는 데코레이터 파일을 검사하지 않아 제외
 
 **`01-2` 회고**
 - 실험용 커밋을 push하고 바로 되돌리면 `cancel-in-progress`가 실패 실행을 취소한다. 결과를 본 뒤에 되돌린다
 - 새 브랜치의 첫 push는 `-u`로 upstream을 연결해야 이후 `git push`가 동작한다
 
+**`01-3` 회고**
+- "확인 필요" 결과
+  - `src` 밖의 TS 파일(`vitest.config.ts` 등)도 타입 기반 린트에서 에러 없음
+  - Vitest는 tsconfig와 상관없이 데코레이터 메타데이터를 만들어 DI가 동작함 → 테스트 통과가 빌드 동작을 보장하지 않으므로 빌드는 `node dist/main.js`로 확인
+  - E2E 설정 파일 이름 `vitest.e2e.config.ts` 그대로 씀
+- 변이 확인이 처음엔 효과가 없던 사례: 다른 규칙이 같은 입력을 이미 막고 있으면 규칙을 지워도 테스트가 통과함 → 그 규칙에만 걸리는 케이스(`ftp://`)를 추가
+- "없어야 한다" 테스트는 기능이 통째로 빠져도 통과함 (`setupApp()` 순서 실험) → "있어야 한다" 테스트와 짝
+- Nest 12에 helmet과 같은 헤더를 내는 `app.useSecurityHeaders()`가 있음(실측 동일). 범용성 원칙으로 helmet 선택
+- PR #3을 만든 뒤 커밋 2개(import 수정, 리뷰 문서)를 push하지 않은 채 squash 머지됨 → 최신 main에서 후속 브랜치를 만들어 cherry-pick. 머지 전에 `git status -sb`의 ahead 수, PR 커밋 목록 끝과 로컬 HEAD를 맞춰 본다
+
 **승격 후보**
 - 컴포넌트에 색상 코드를 직접 쓰지 않기 → ESLint 규칙 (`01-6`)
-- 테스트의 `.only` / `.skip` 금지 → `@vitest/eslint-plugin` (`01-3`)
