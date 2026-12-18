@@ -35,7 +35,7 @@
 위에서부터 순서대로 진행한다.
 - [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check` (PR #1)
 - [x] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호 (PR #2)
-- [ ] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크
+- [x] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크 (PR #3, 후속 `chore/01-3-followup`)
 - [ ] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared`
 - [ ] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E
 - [ ] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 토글
@@ -247,6 +247,7 @@
 - 변이 확인이 처음엔 효과가 없던 사례: 다른 규칙이 같은 입력을 이미 막고 있으면 규칙을 지워도 테스트가 통과함 → 그 규칙에만 걸리는 케이스(`ftp://`)를 추가
 - "없어야 한다" 테스트는 기능이 통째로 빠져도 통과함 (`setupApp()` 순서 실험) → "있어야 한다" 테스트와 짝
 - Nest 12에 helmet과 같은 헤더를 내는 `app.useSecurityHeaders()`가 있음(실측 동일). 범용성 원칙으로 helmet 선택
+- PR #3을 만든 뒤 커밋 2개(import 수정, 리뷰 문서)를 push하지 않은 채 squash 머지됨 → 최신 main에서 후속 브랜치를 만들어 cherry-pick. 머지 전에 `git status -sb`의 ahead 수, PR 커밋 목록 끝과 로컬 HEAD를 맞춰 본다
 
 **승격 후보**
 - 컴포넌트에 색상 코드를 직접 쓰지 않기 → ESLint 규칙 (`01-6`)
