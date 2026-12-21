@@ -4,8 +4,9 @@ import { LoggerModule } from "nestjs-pino";
 import { envSchema, type Env } from "./config/env.schema.js";
 import { HealthModule } from "./health/health.module.js";
 import { createPinoHttpOptions } from "./logger/logger.options.js";
-import { APP_FILTER } from "@nestjs/core";
+import { APP_FILTER, APP_PIPE } from "@nestjs/core";
 import { ProblemDetailsFilter } from "./common/exceptions/problem-details.filter.js";
+import { createValidationPipe } from "./common/validation/create-validation-pipe.js";
 
 @Module({
   imports: [
@@ -24,6 +25,9 @@ import { ProblemDetailsFilter } from "./common/exceptions/problem-details.filter
     }),
     HealthModule,
   ],
-  providers: [{ provide: APP_FILTER, useClass: ProblemDetailsFilter }],
+  providers: [
+    { provide: APP_FILTER, useClass: ProblemDetailsFilter },
+    { provide: APP_PIPE, useFactory: createValidationPipe },
+  ],
 })
 export class AppModule {}

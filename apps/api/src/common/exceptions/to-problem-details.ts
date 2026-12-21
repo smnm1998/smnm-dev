@@ -2,6 +2,7 @@ import { HttpException } from "@nestjs/common";
 import { ErrorCode, type ProblemDetails } from "@repo/shared";
 import { STATUS_CODES } from "node:http";
 import { AppException } from "./app.exception.js";
+import { ValidationException } from "./validation.exception.js";
 
 // HttpException(Nest 내장, Express 오류)은 상태코드로 에러 코드를 정함
 const CODE_BY_STATUS: Partial<Record<number, ErrorCode>> = {
@@ -19,6 +20,19 @@ export function toProblemDetails(
   exception: unknown,
   instance: string,
 ): ProblemDetails {
+  if (exception instanceof ValidationException) {
+    return {
+      ...build(
+        exception.getStatus(),
+        exception.errorCode,
+        exception.message,
+        instance,
+      ),
+      errors: exception.errors,
+    };
+  }
+
+  // 하위 클래스를 먼저 검사해야 함 (ValidationException도 AppException이라서)
   if (exception instanceof AppException) {
     return build(
       exception.getStatus(),

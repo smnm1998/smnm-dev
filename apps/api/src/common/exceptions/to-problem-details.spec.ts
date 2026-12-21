@@ -10,6 +10,7 @@ import { ErrorCode } from "@repo/shared";
 import { describe, expect, it } from "vitest";
 import { AppException } from "./app.exception.js";
 import { toProblemDetails } from "./to-problem-details.js";
+import { ValidationException } from "./validation.exception.js";
 
 describe("toProblemDetails", () => {
   it("도메인 예외는 자기 에러 코드와 detail을 그대로 쓴다", () => {
@@ -98,6 +99,24 @@ describe("toProblemDetails", () => {
       code: "INTERNAL_ERROR",
       detail: "서버에서 오류가 발생했습니다.",
     });
+  });
+
+  it("검증 예외는 errors를 함께 싣는다", () => {
+    const errors = [
+      { pointer: "#/tags/0/name", detail: "name must be a string" },
+    ];
+
+    expect(toProblemDetails(new ValidationException(errors), "/posts")).toEqual(
+      {
+        type: "about:blank",
+        title: "Bad Request",
+        status: 400,
+        detail: "요청 값이 올바르지 않습니다.",
+        instance: "/posts",
+        code: "VALIDATION_FAILED",
+        errors,
+      },
+    );
   });
 
   it("Error가 아닌 값을 throw해도 500으로 바꾼다", () => {
