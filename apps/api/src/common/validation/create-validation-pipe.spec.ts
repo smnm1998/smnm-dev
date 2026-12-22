@@ -62,6 +62,23 @@ describe("createValidationPipe", () => {
     ]);
   });
 
+  it("오류는 앞에서부터 20개까지만 보낸다", async () => {
+    const unknownKeys = Object.fromEntries(
+      Array.from({ length: 30 }, (_, i) => [`k${i}`, 0]),
+    );
+
+    const error = await catchError(
+      validateBody({ title: "글", tags: [], ...unknownKeys }),
+    );
+
+    const errors = (error as ValidationException).errors;
+    expect(errors).toHaveLength(20);
+    expect(errors[0]).toEqual({
+      pointer: "#/k0",
+      detail: "property k0 should not exist",
+    });
+  });
+
   it("올바른 값은 DTO 인스턴스로 바꿔서 넘긴다", async () => {
     const dto = await validateBody({ title: "글", tags: [{ name: "nest" }] });
 
