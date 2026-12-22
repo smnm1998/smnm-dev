@@ -35,11 +35,14 @@ NestJS 12 백엔드. ESM, Node 26, Vitest. 공통 원칙은 루트 `CLAUDE.md`, 
 
 - 오류는 `throw`로 알린다. 컨트롤러 · 서비스에서 `res.status().json()`으로 오류 응답을 직접 만들지 않는다.
 - 도메인 오류는 `AppException(status, code, detail, { cause })`. 상태 코드만 있는 Nest 내장 예외(`NotFoundException` 등)는 상태 코드로 코드가 정해져서, 도메인 의미를 담을 때는 쓰지 않는다.
-- `detail`은 응답 본문에 그대로 나간다. 화면에 보여도 되는 문장만 넣고, 내부 정보(SQL, 주소, 원래 에러)는 `cause`로 넘겨 로그에만 남긴다. 5xx는 필터가 `detail`을 일반 문장으로 바꾼다.
+- `detail`은 응답 본문에 그대로 나간다. 화면에 보여도 되는 문장만 넣고, 내부 정보(SQL, 주소, 원래 에러)는 `cause`로 넘긴다.
+  - 필터는 **5xx만** 로그에 남기고, 이때 `cause`의 메시지와 스택도 함께 기록된다. 4xx의 `cause`는 어디에도 기록되지 않는다.
+  - `AppException`의 `detail`은 5xx여도 그대로 나간다. 필터가 일반 문장으로 바꾸는 것은 Nest 내장 예외와 알 수 없는 오류의 5xx뿐이다.
 - 새 에러 코드는 `packages/shared/src/error-codes.ts`에만 추가하고 shared를 다시 빌드한다. `docs/conventions/api.md` 5번 목록도 함께 고친다.
 - 예외 필터는 요청 처리 흐름 안에서 난 오류만 잡는다. `setTimeout` 콜백이나 `await`하지 않은 Promise의 오류는 필터를 거치지 않고 프로세스를 죽일 수 있다. 비동기 작업은 `await`한다.
 - DTO는 class-validator 데코레이터로 규칙을 단다. 전역 파이프가 `whitelist` + `forbidNonWhitelisted`라서 **규칙 데코레이터가 없는 필드는 "없는 키"로 거절된다.**
 - 중첩 객체 · 배열은 `@ValidateNested({ each: true })`와 `@Type(() => 하위 DTO)`를 짝으로 단다. `@Type`이 없으면 안쪽이 평범한 객체로 남아 모든 키가 거절된다. `Type`은 `class-transformer`에서 가져온다(`@nestjs/common`의 `Type`은 타입이다).
+- 쿼리 · 경로 파라미터는 항상 문자열로 들어온다. 숫자는 `@Type(() => Number)`를 달고, 불리언은 `@Transform(({ value }) => value === "true")`로 바꾼다. `@Type(() => Boolean)`과 전역 `enableImplicitConversion`은 `"false"`를 `true`로 바꾸므로 쓰지 않는다.
 
 ## 로깅
 
