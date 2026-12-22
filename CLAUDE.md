@@ -17,7 +17,7 @@ Next.js(프론트) + NestJS(백엔드) + PostgreSQL(Prisma) 기반 개인 기술
 | `docs/design/` | 디자인 방향, 토큰, 목업 피드백 (`direction.md`) |
 | `docs/features/` | 기능 명세. 기능 하나에 문서 하나 (`NN-<이름>.md`) |
 | `.claude/memo/` | 세션 인계. `index.md`(nav: 지금 상태, 오늘 할 일, 미결정) + 날짜별 스냅샷(논의 맥락) |
-| `.claude/skills/` | `/feature`(설계) → `/today`(매일 실행) → `/ques`(질문) → `/review`(PR 전) · `/memo`(정리) |
+| `.claude/skills/` | `/feature`(설계) → `/today`(매일 실행) → `/ques`(질문) → `/review`(PR 전) · `/memo`(정리) → `/continue`(compact 후 이어가기) |
 | `apps/*/CLAUDE.md`, `packages/*/CLAUDE.md` | 앱별 규칙. 해당 폴더 작업 시 자동으로 읽힘 |
 
 ## 원칙

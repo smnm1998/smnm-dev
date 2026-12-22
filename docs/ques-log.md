@@ -23,6 +23,12 @@
   - 답: CORS는 브라우저가 다른 출처의 응답을 JS에 넘길지 정하는 장치라 읽기만 막는다. 단순 요청(GET, form POST)은 서버까지 와서 처리되므로 GET은 상태를 바꾸지 않아야 하고, 쿠키 인증의 쓰기 요청은 `SameSite` 쿠키나 Origin 검사 같은 CSRF 대책을 따로 둔다(W3). curl 같은 비브라우저 호출에는 CORS가 아무 효과가 없어서 인증 · 권한은 서버가 검사한다.
 - [ ] 2026-12-18 | 01-3 | Nest 프로젝트에서 `import type` 누락을 ESLint `consistent-type-imports`로 잡으려 하면 무엇이 문제인가? 대안은?
   - 답: `emitDecoratorMetadata`가 켜진 상태에서 데코레이터가 있는 파일(컨트롤러, 모듈, 서비스)은 규칙이 아무것도 검사하지 않는다. 메타데이터에 클래스 값이 필요한지 린트가 확신할 수 없어서 일부러 건너뛴다(규칙 소스에 명시). TS의 `verbatimModuleSyntax`는 인터페이스 · 타입 별칭을 일반 import로 가져올 때만 에러를 내고 클래스는 건드리지 않아, 데코레이터 파일에서도 DI를 깨지 않고 잡는다.
+- [ ] 2026-12-22 | 01-4 | `toProblemDetails`에서 `AppException` 검사를 `ValidationException` 검사보다 위로 올리면 어떻게 되나? 왜 그런가?
+  - 답: `instanceof`는 프로토타입 체인을 따라 올라가며 확인하므로 `ValidationException`도 `AppException` 갈래에 먼저 걸린다. 그러면 400 `VALIDATION_FAILED`는 나가지만 `errors`가 빠져서 프론트가 어느 필드가 틀렸는지 알 수 없다. 그래서 하위 클래스를 먼저 검사하고, "검증 예외는 errors를 함께 싣는다" 단위 테스트가 이 순서를 지킨다.
+- [ ] 2026-12-22 | 01-4 | `toProblemDetails` 단위 테스트가 모두 통과하는데 E2E는 왜 따로 필요한가?
+  - 답: 단위 테스트는 변환 함수라는 부품만 검사하고, 필터가 앱에 등록됐는지, Content-Type이 맞는지, 라우트가 없을 때 404가 이 경로를 타는지는 검사하지 않는다. `AppModule`에서 `APP_FILTER`를 지웠을 때 단위 테스트는 전부 통과했고 E2E만 3개 실패했다. 단위는 부품, E2E는 조립을 보장한다.
+- [ ] 2026-12-22 | 01-4 | 컨트롤러에서 DTO를 `import type`으로 가져오면 무슨 일이 생기고, 왜 tsc와 ESLint는 못 잡나?
+  - 답: 타입 전용 import는 컴파일 후 사라져서 `design:paramtypes`에 DTO 대신 `Function`이 기록된다. 그러면 검증 파이프가 빈 클래스 기준으로 whitelist를 적용해, 올바른 요청까지 "property title should not exist"로 400이 된다. 타입 검사 관점에서는 문법상 문제가 없고 결과가 런타임 메타데이터에서만 달라지므로 tsc · eslint는 둘 다 0으로 통과한다(실측). 그래서 E2E 성공 케이스가 필요하다.
 
 ## 타이핑 중 질문
 

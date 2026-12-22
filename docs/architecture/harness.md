@@ -66,9 +66,10 @@ smnm-blog/
 | `/ques <질문>` | ⑤ 타이핑 중 | 결론 먼저 · 줄 단위 설명 → ques-log에 티켓 ID와 함께 기록 | ✅ |
 | `/review` | ⑥ PR 전 | `pnpm check` → 수용 기준 대조 → 심각도별 리뷰 → 복습 질문과 답 기록(다음 날 `/today`가 질문만 다시 물음) → 규칙 승격 → 승인 후 push + PR 생성 | ✅ |
 | `/memo [키워드]` | 하루 마무리 · compact 전 | 스냅샷 생성(논의 맥락) → `index.md` 덮어쓰기(현재 상태, 오늘 할 일 진척) → 빠진 결정은 decisions에, 사용자 성향은 자동 메모리에 | ✅ |
+| `/continue [메모]` | compact 직후 · 새 세션 | `index.md`(+ 최신 스냅샷 1개) 읽기 → git · 파일 실제 상태와 대조 → 끊긴 지점 · 다음 행동 짧게 보고 → 확인이나 초안은 바로 이어서, 결정이나 사용자 타이핑 대기면 멈춤. memo는 고치지 않음 | ✅ |
 | ~~`/decide`~~ | – | 제외 (2026-12-11). 결정 기록은 `/feature`, `/review`, `/memo`가 나눠 맡음 | ❌ |
 
-흐름: `/feature` → (매일) `/today` → 타이핑 + `/ques` → `/review` → PR → 머지 → 다음 티켓 `/today` · 하루 끝 `/memo`
+흐름: `/feature` → (매일) `/today` → 타이핑 + `/ques` → `/review` → PR → 머지 → 다음 티켓 `/today` · 하루 끝 `/memo` · compact 전 `/memo` → `/compact` → `/continue`
 
 ### 4. 가드레일: hook + 권한 (`.claude/settings.json`)
 

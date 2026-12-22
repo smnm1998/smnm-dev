@@ -94,15 +94,16 @@
 
 - 대문자 스네이크로 쓰고, 앞에 도메인 이름을 붙인다.
   - 예: `AUTH_TOKEN_EXPIRED`, `POST_NOT_FOUND`, `POST_SLUG_CONFLICT`, `COMMENT_FORBIDDEN`
-- 공통 코드: `VALIDATION_FAILED`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `RATE_LIMITED`, `INTERNAL_ERROR`
+- 공통 코드: `VALIDATION_FAILED`, `BAD_REQUEST`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`, `RATE_LIMITED`, `INTERNAL_ERROR`
 - `packages/shared`의 const 객체 하나에 모아서 Nest와 Next가 함께 쓴다.
+- 도메인 코드가 없는 Nest · Express 예외는 상태 코드로 코드를 정한다. 표에 없는 4xx(413 등)는 상태 코드를 유지하고 `BAD_REQUEST`, 5xx는 `INTERNAL_ERROR`.
 - 500 응답에는 내부 메시지와 스택을 절대 넣지 않는다. 자세한 내용은 서버 로그(pino)에만 남긴다.
 
 ### 상태 코드 기준
 
 | 코드 | 언제 |
 |---|---|
-| 400 | DTO 검증 실패, 잘못된 요청 형식 |
+| 400 | DTO 검증 실패(`VALIDATION_FAILED`), 잘못된 요청 형식(`BAD_REQUEST`, 깨진 JSON 등) |
 | 401 | 로그인 안 됨, 토큰 만료 또는 무효 |
 | 403 | 로그인했지만 권한 없음 (관리자 전용, 남의 댓글) |
 | 404 | 리소스 없음 |
