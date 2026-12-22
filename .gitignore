@@ -21,6 +21,9 @@ coverage/
 # 로그
 *.log
 
+# Prisma가 schema.prisma로 만드는 코드
+apps/api/src/generated/
+
 # Claude Code
 .claude/settings.local.json
 .claude/hooks/.allow-src
