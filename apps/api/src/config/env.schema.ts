@@ -16,6 +16,7 @@ export const envSchema = z.object({
     .string()
     .transform((value) => value.split(",").map((item) => item.trim()))
     .pipe(z.array(origin).min(1)),
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
 });
 
 export type Env = z.infer<typeof envSchema>;

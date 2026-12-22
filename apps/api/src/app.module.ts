@@ -1,8 +1,9 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { LoggerModule } from "nestjs-pino";
-import { envSchema, type Env } from "./config/env.schema.js";
 import { HealthModule } from "./health/health.module.js";
+import { PrismaModule } from "./prisma/prisma.module.js";
+import { envSchema, type Env } from "./config/env.schema.js";
 import { createPinoHttpOptions } from "./logger/logger.options.js";
 import { APP_FILTER, APP_PIPE } from "@nestjs/core";
 import { ProblemDetailsFilter } from "./common/exceptions/problem-details.filter.js";
@@ -23,6 +24,7 @@ import { createValidationPipe } from "./common/validation/create-validation-pipe
         ),
       }),
     }),
+    PrismaModule,
     HealthModule,
   ],
   providers: [

@@ -8,6 +8,7 @@ import { setupApp } from "./setup-app.js";
 const app = await NestFactory.create(AppModule, { bufferLogs: true });
 app.useLogger(app.get(Logger));
 setupApp(app);
+app.enableShutdownHooks();
 
 const config = app.get<ConfigService<Env, true>>(ConfigService);
 await app.listen(config.get("PORT", { infer: true }));
