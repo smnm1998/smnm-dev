@@ -36,7 +36,7 @@
 - [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check` (PR #1)
 - [x] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호 (PR #2)
 - [x] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크 (PR #3, 후속 `chore/01-3-followup`)
-- [ ] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared`
+- [x] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared` (PR #5)
 - [ ] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E
 - [ ] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 토글
 - [ ] `01-7` `feat/01-7-layout`: 공통 레이아웃(헤더, 푸터)
@@ -52,7 +52,7 @@
 ## 미결정
 해당 티켓을 시작할 때 정한다.
 - [x] `01-3` 환경변수 검증 도구: **zod** (2026-12-16 결정, `decisions.md`)
-- [ ] `01-5` 헬스체크 구성: A `/health` 하나 / ★B `/health`(서버 생존)와 `/health/ready`(DB 연결) 분리
+- [x] `01-5` 헬스체크 구성: **`/health`(서버 생존)와 `/health/ready`(DB 연결) 분리** (2026-12-22 결정, `decisions.md`)
 - [ ] `01-7` 아직 없는 메뉴(Portfolio, Contact): ★A 페이지가 생길 때 메뉴에 추가 / B 처음부터 두고 준비 중 페이지로 연결
 
 ---
@@ -137,10 +137,10 @@
 - `packages/shared/CLAUDE.md`
 
 **수용 기준**
-- [ ] 모든 에러 응답이 `application/problem+json`이고 `code`가 있다
-- [ ] 없는 경로는 404 `NOT_FOUND`를 반환한다
-- [ ] 검증 실패는 400 `VALIDATION_FAILED`이고, 중첩 필드도 `pointer`가 맞다 (`#/tags/0/name`)
-- [ ] 예상하지 못한 오류는 500 `INTERNAL_ERROR`이고, 응답에 내부 메시지와 스택이 없다. 로그에는 남는다
+- [x] 모든 에러 응답이 `application/problem+json`이고 `code`가 있다
+- [x] 없는 경로는 404 `NOT_FOUND`를 반환한다
+- [x] 검증 실패는 400 `VALIDATION_FAILED`이고, 중첩 필드도 `pointer`가 맞다 (`#/tags/0/name`)
+- [x] 예상하지 못한 오류는 500 `INTERNAL_ERROR`이고, 응답에 내부 메시지와 스택이 없다. 로그에는 남는다
 
 **테스트**
 - 단위: 예외 종류별 변환 (도메인 예외, Nest `HttpException`, 일반 `Error`), 중첩 검증 오류 → `pointer`
@@ -166,14 +166,14 @@
 **DB 변경**: 없음 (모델 없이 연결만)
 
 **테스트**
-- E2E: `PrismaService`로 `SELECT 1`, 헬스체크 (구성은 미결정)
+- E2E: `PrismaService`로 `SELECT 1`, 헬스체크(`/health`, `/health/ready`)
 
 **주의 (Prisma 7 문서 확인)**
 - `prisma` CLI를 버전 없이 설치하면 8.0 RC가 깔린다
 - `.env`를 자동으로 읽지 않는다 → `prisma.config.ts`에서 직접 불러온다
 - `migrate dev`가 `generate`를 자동으로 실행하지 않는다 → turbo 작업 순서에 `generate`를 넣는다
 
-**확인 필요**: Railway가 제공하는 Postgres 메이저 버전 (로컬과 맞춤)
+**Postgres 버전**: 17 (`decisions.md`). Railway에 배포할 때도 17로 지정한다
 
 **학습 포인트**: 연결 풀과 드라이버 어댑터, Nest 생명주기 훅, 실제 DB로 테스트하는 이유
 - **Node 기본기**: 스레드 하나로 DB 요청을 동시에 처리하는 원리(논블로킹 I/O, 이벤트 루프가 기다리는 동안 다른 요청 처리), 프로세스 종료 신호(`SIGTERM`, `SIGINT`)와 graceful shutdown
