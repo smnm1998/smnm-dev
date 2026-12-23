@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     include: ["test/**/*.e2e-spec.ts"],
+    globalSetup: "test/global-setup.ts",
     env: {
       CORS_ORIGINS: "http://localhost:3000",
       // docker-compose.yml의 db-test (5433)

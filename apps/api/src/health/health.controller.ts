@@ -9,7 +9,7 @@ interface HealthStatus {
 export class HealthController {
   constructor(private readonly prisma: PrismaService) {}
 
-  // 서버 프로세스가 응답하지만 확인 (DB가 꺼져 있어도 200)
+  // 서버 프로세스가 응답하는지만 확인 (DB가 꺼져 있어도 200)
   @Get()
   check(): HealthStatus {
     return { status: "ok" };
