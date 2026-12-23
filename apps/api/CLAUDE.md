@@ -44,6 +44,16 @@ NestJS 12 백엔드. ESM, Node 26, Vitest. 공통 원칙은 루트 `CLAUDE.md`, 
 - 중첩 객체 · 배열은 `@ValidateNested({ each: true })`와 `@Type(() => 하위 DTO)`를 짝으로 단다. `@Type`이 없으면 안쪽이 평범한 객체로 남아 모든 키가 거절된다. `Type`은 `class-transformer`에서 가져온다(`@nestjs/common`의 `Type`은 타입이다).
 - 쿼리 · 경로 파라미터는 항상 문자열로 들어온다. 숫자는 `@Type(() => Number)`를 달고, 불리언은 `@Transform(({ value }) => value === "true")`로 바꾼다. `@Type(() => Boolean)`과 전역 `enableImplicitConversion`은 `"false"`를 `true`로 바꾸므로 쓰지 않는다.
 
+## 데이터베이스
+
+- DB는 주입받은 `PrismaService`로만 쓴다. 앱 코드에서 `new PrismaClient()`를 만들지 않는다. 인스턴스마다 커넥션 풀이 따로 생기고, 종료할 때 닫히지 않는다.
+- `src/generated/`는 `prisma generate`의 결과물이다. 고치거나 커밋하지 않는다. `prisma/schema.prisma`를 바꾸면 `pnpm --filter api generate`를 실행한다(turbo 작업은 자동으로 먼저 실행함).
+- raw SQL은 태그 템플릿 `$queryRaw`로 쓴다. `${값}`이 SQL에 끼워지지 않고 파라미터로 전달된다. `$queryRawUnsafe` · `$executeRawUnsafe`에 문자열을 이어 붙이면 SQL 인젝션이 된다.
+- raw SQL의 `count(*)`는 `bigint`로 온다. `JSON.stringify`가 실패하므로 `count(*)::int`로 바꾼다.
+- raw SQL의 테이블 · 컬럼 이름은 tsc와 eslint가 검사하지 못한다. raw SQL을 쓰면 실제 DB로 실행하는 E2E를 함께 쓴다.
+- 연결은 `onApplicationShutdown`에서 닫는다. `onModuleDestroy`는 HTTP 서버가 닫히기 전이라, 처리 중인 요청이 연결을 다시 열어 남긴다.
+- `/health`는 DB를 확인하지 않는다(서버 생존). DB 상태는 `/health/ready`만 본다. 서버는 DB가 꺼져 있어도 뜬다.
+
 ## 로깅
 
 - 로그는 nestjs-pino로 남긴다. `console.log`를 쓰지 않는다.
@@ -52,6 +62,11 @@ NestJS 12 백엔드. ESM, Node 26, Vitest. 공통 원칙은 루트 `CLAUDE.md`, 
 ## 테스트
 
 - 단위: `src/**/*.spec.ts` (대상 파일 옆) / E2E: `test/**/*.e2e-spec.ts`, 앱은 `createTestApp()`으로 만든다.
+- E2E에는 테스트 DB가 필요하다(`docker compose up -d --wait`). `test/global-setup.ts`가 DB 이름이 `_test`로 끝나는지, 접속되는지 먼저 확인하고 아니면 테스트를 시작하지 않는다.
+- 테스트 DB의 버전 · 계정 · 이름 · 포트는 `docker-compose.yml`(`db-test`), `.github/workflows/ci.yml`, `vitest.e2e.config.ts` 세 곳에 있다. 하나를 바꾸면 모두 맞춘다.
+- `test:e2e`는 turbo 캐시를 끈다(`turbo.json`). DB 상태는 캐시 키에 들어가지 않아서, 켜 두면 DB가 꺼져도 이전 성공이 재생된다.
+- 다른 DB 연결로 앱을 띄울 때는 `createTestApp({ prisma })`로 바꿔 끼운다.
+- 비동기 결과는 `setTimeout`으로 기다리지 않고 `expect.poll`로 조건을 확인한다.
 - 테스트 전용 라우트는 `test/`에 컨트롤러로 두고 `createTestApp({ controllers: [...] })`로 붙인다. `src`나 `AppModule`에 넣지 않는다(`test/`는 빌드에 들어가지 않음).
 - 실패만 확인하는 테스트는 성공 케이스와 짝을 맞춘다. 모든 요청을 거절하는 상태도 실패 테스트는 통과한다.
 - 기대값은 손으로 적는다. 구현에서 값을 가져와 비교하지 않는다.
