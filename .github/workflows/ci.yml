@@ -17,6 +17,21 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      # docker-compose.yml의 db-test와 같은 값으로 맞출 것(버전 계정, DB 이름, 포트)
+      db-test:
+        image: postgres:17.12
+        env:
+          POSTGRES_USER: blog
+          POSTGRES_PASSWORD: blog
+          POSTGRES_DB: blog_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U blog -d blog_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
     steps:
       - uses: actions/checkout@v7
       # setup-node의 pnpm 캐시가 pnpm을 필요로 하므로 먼저 설치
