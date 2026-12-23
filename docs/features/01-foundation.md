@@ -234,6 +234,7 @@
 - 테스트의 `.only` / `.skip` 금지 → `@vitest/eslint-plugin`, 둘 다 에러 (`01-3`)
 - api 작업 규칙(`.js` 확장자, `import type` 기준, `ConfigService`, `setupApp()`, 테스트 짝 맞추기) → `apps/api/CLAUDE.md` (`01-3`)
 - `import type` 누락(3번 반복) → `apps/api/tsconfig.json`의 `verbatimModuleSyntax` (`01-3`). ESLint `consistent-type-imports`는 데코레이터 파일을 검사하지 않아 제외
+- 외부 호출에는 제한 시간을 명시 → `apps/api/CLAUDE.md` (`01-5`)
 
 **`01-2` 회고**
 - 실험용 커밋을 push하고 바로 되돌리면 `cancel-in-progress`가 실패 실행을 취소한다. 결과를 본 뒤에 되돌린다

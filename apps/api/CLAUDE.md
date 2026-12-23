@@ -44,10 +44,16 @@ NestJS 12 백엔드. ESM, Node 26, Vitest. 공통 원칙은 루트 `CLAUDE.md`, 
 - 중첩 객체 · 배열은 `@ValidateNested({ each: true })`와 `@Type(() => 하위 DTO)`를 짝으로 단다. `@Type`이 없으면 안쪽이 평범한 객체로 남아 모든 키가 거절된다. `Type`은 `class-transformer`에서 가져온다(`@nestjs/common`의 `Type`은 타입이다).
 - 쿼리 · 경로 파라미터는 항상 문자열로 들어온다. 숫자는 `@Type(() => Number)`를 달고, 불리언은 `@Transform(({ value }) => value === "true")`로 바꾼다. `@Type(() => Boolean)`과 전역 `enableImplicitConversion`은 `"false"`를 `true`로 바꾸므로 쓰지 않는다.
 
+## 외부 호출
+
+- 외부 호출(DB, HTTP, 스토리지)에는 제한 시간을 명시한다. 라이브러리 기본값이 무한 대기일 수 있으므로 문서나 설치된 코드로 확인한다.
+- 접속과 응답은 제한 시간이 따로다. 접속 제한만 두면, 이미 맺은 연결에서 상대가 멈출 때 요청이 끝나지 않는다. 상대를 실제로 멈춰서 확인한다(DB는 `docker pause`).
+
 ## 데이터베이스
 
 - DB는 주입받은 `PrismaService`로만 쓴다. 앱 코드에서 `new PrismaClient()`를 만들지 않는다. 인스턴스마다 커넥션 풀이 따로 생기고, 종료할 때 닫히지 않는다.
 - `src/generated/`는 `prisma generate`의 결과물이다. 고치거나 커밋하지 않는다. `prisma/schema.prisma`를 바꾸면 `pnpm --filter api generate`를 실행한다(turbo 작업은 자동으로 먼저 실행함).
+- 쿼리 제한 시간은 `PrismaService`에 있다: 접속 5초, 쿼리 10초(DB가 취소), DB 무응답 12초(서버가 포기). `query_timeout`은 `statement_timeout`보다 길게 둔다.
 - raw SQL은 태그 템플릿 `$queryRaw`로 쓴다. `${값}`이 SQL에 끼워지지 않고 파라미터로 전달된다. `$queryRawUnsafe` · `$executeRawUnsafe`에 문자열을 이어 붙이면 SQL 인젝션이 된다.
 - raw SQL의 `count(*)`는 `bigint`로 온다. `JSON.stringify`가 실패하므로 `count(*)::int`로 바꾼다.
 - raw SQL의 테이블 · 컬럼 이름은 tsc와 eslint가 검사하지 못한다. raw SQL을 쓰면 실제 DB로 실행하는 E2E를 함께 쓴다.
