@@ -230,7 +230,7 @@
 **승격 완료**
 - 검사 설정을 바꾸면 일부러 위반한 코드로 확인 → `CLAUDE.md` (`01-1`)
 - 커밋 hook을 건너뛴 포맷 → CI의 `pnpm format:check` (`01-1`에서 제안, `01-2`에서 구현)
-- PR 본문 형식을 PR 템플릿 하나로 → `/review` 7단계가 템플릿을 읽고 리뷰 결과만 추가 (`01-2`)
+- PR 본문 형식을 PR 템플릿 하나로 → `/review`의 PR 생성 단계가 템플릿을 읽고 리뷰 결과만 추가 (`01-2`)
 - 테스트의 `.only` / `.skip` 금지 → `@vitest/eslint-plugin`, 둘 다 에러 (`01-3`)
 - api 작업 규칙(`.js` 확장자, `import type` 기준, `ConfigService`, `setupApp()`, 테스트 짝 맞추기) → `apps/api/CLAUDE.md` (`01-3`)
 - `import type` 누락(3번 반복) → `apps/api/tsconfig.json`의 `verbatimModuleSyntax` (`01-3`). ESLint `consistent-type-imports`는 데코레이터 파일을 검사하지 않아 제외
