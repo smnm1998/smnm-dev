@@ -15,6 +15,10 @@ export class PrismaService
         connectionString: config.get("DATABASE_URL", { infer: true }),
         // pg 기본값은 0(무한 대기). DB가 응답하지 않으면 5초 뒤 오류로 끝냄
         connectionTimeoutMillis: 5_000,
+        // 쿼리가 느릴 때: DB가 스스로 취소함
+        statement_timeout: 10_000,
+        // DB가 멈춰 취소도 못할 때
+        query_timeout: 12_000,
       }),
     });
   }
