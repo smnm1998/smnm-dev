@@ -36,7 +36,7 @@
 - [x] `01-1` `chore/01-1-monorepo`: 모노레포와 공용 설정, `pnpm check` (PR #1)
 - [x] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호 (PR #2)
 - [x] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크 (PR #3, 후속 `chore/01-3-followup`)
-- [ ] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared`
+- [x] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared` (PR #5)
 - [ ] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E
 - [ ] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 토글
 - [ ] `01-7` `feat/01-7-layout`: 공통 레이아웃(헤더, 푸터)
@@ -52,7 +52,7 @@
 ## 미결정
 해당 티켓을 시작할 때 정한다.
 - [x] `01-3` 환경변수 검증 도구: **zod** (2026-12-16 결정, `decisions.md`)
-- [ ] `01-5` 헬스체크 구성: A `/health` 하나 / ★B `/health`(서버 생존)와 `/health/ready`(DB 연결) 분리
+- [x] `01-5` 헬스체크 구성: **`/health`(서버 생존)와 `/health/ready`(DB 연결) 분리** (2026-12-22 결정, `decisions.md`)
 - [ ] `01-7` 아직 없는 메뉴(Portfolio, Contact): ★A 페이지가 생길 때 메뉴에 추가 / B 처음부터 두고 준비 중 페이지로 연결
 
 ---
@@ -137,10 +137,10 @@
 - `packages/shared/CLAUDE.md`
 
 **수용 기준**
-- [ ] 모든 에러 응답이 `application/problem+json`이고 `code`가 있다
-- [ ] 없는 경로는 404 `NOT_FOUND`를 반환한다
-- [ ] 검증 실패는 400 `VALIDATION_FAILED`이고, 중첩 필드도 `pointer`가 맞다 (`#/tags/0/name`)
-- [ ] 예상하지 못한 오류는 500 `INTERNAL_ERROR`이고, 응답에 내부 메시지와 스택이 없다. 로그에는 남는다
+- [x] 모든 에러 응답이 `application/problem+json`이고 `code`가 있다
+- [x] 없는 경로는 404 `NOT_FOUND`를 반환한다
+- [x] 검증 실패는 400 `VALIDATION_FAILED`이고, 중첩 필드도 `pointer`가 맞다 (`#/tags/0/name`)
+- [x] 예상하지 못한 오류는 500 `INTERNAL_ERROR`이고, 응답에 내부 메시지와 스택이 없다. 로그에는 남는다
 
 **테스트**
 - 단위: 예외 종류별 변환 (도메인 예외, Nest `HttpException`, 일반 `Error`), 중첩 검증 오류 → `pointer`
@@ -158,22 +158,22 @@
 - 생성된 클라이언트 폴더를 `.gitignore`에 추가
 
 **수용 기준**
-- [ ] `docker compose up -d` 후 api가 DB에 연결된다
-- [ ] 테스트는 테스트 DB만 쓴다. 개발 DB 주소로 실행하면 시작하기 전에 멈춘다
+- [x] `docker compose up -d` 후 api가 DB에 연결된다
+- [x] 테스트는 테스트 DB만 쓴다. 개발 DB 주소로 실행하면 시작하기 전에 멈춘다
 - [ ] CI에서 DB E2E가 통과한다
-- [ ] 서버를 종료하면 DB 연결도 닫힌다
+- [x] 서버를 종료하면 DB 연결도 닫힌다
 
 **DB 변경**: 없음 (모델 없이 연결만)
 
 **테스트**
-- E2E: `PrismaService`로 `SELECT 1`, 헬스체크 (구성은 미결정)
+- E2E: `PrismaService`로 `SELECT 1`, 헬스체크(`/health`, `/health/ready`)
 
 **주의 (Prisma 7 문서 확인)**
 - `prisma` CLI를 버전 없이 설치하면 8.0 RC가 깔린다
 - `.env`를 자동으로 읽지 않는다 → `prisma.config.ts`에서 직접 불러온다
 - `migrate dev`가 `generate`를 자동으로 실행하지 않는다 → turbo 작업 순서에 `generate`를 넣는다
 
-**확인 필요**: Railway가 제공하는 Postgres 메이저 버전 (로컬과 맞춤)
+**Postgres 버전**: 17 (`decisions.md`). Railway에 배포할 때도 17로 지정한다
 
 **학습 포인트**: 연결 풀과 드라이버 어댑터, Nest 생명주기 훅, 실제 DB로 테스트하는 이유
 - **Node 기본기**: 스레드 하나로 DB 요청을 동시에 처리하는 원리(논블로킹 I/O, 이벤트 루프가 기다리는 동안 다른 요청 처리), 프로세스 종료 신호(`SIGTERM`, `SIGINT`)와 graceful shutdown
@@ -230,10 +230,11 @@
 **승격 완료**
 - 검사 설정을 바꾸면 일부러 위반한 코드로 확인 → `CLAUDE.md` (`01-1`)
 - 커밋 hook을 건너뛴 포맷 → CI의 `pnpm format:check` (`01-1`에서 제안, `01-2`에서 구현)
-- PR 본문 형식을 PR 템플릿 하나로 → `/review` 7단계가 템플릿을 읽고 리뷰 결과만 추가 (`01-2`)
+- PR 본문 형식을 PR 템플릿 하나로 → `/review`의 PR 생성 단계가 템플릿을 읽고 리뷰 결과만 추가 (`01-2`)
 - 테스트의 `.only` / `.skip` 금지 → `@vitest/eslint-plugin`, 둘 다 에러 (`01-3`)
 - api 작업 규칙(`.js` 확장자, `import type` 기준, `ConfigService`, `setupApp()`, 테스트 짝 맞추기) → `apps/api/CLAUDE.md` (`01-3`)
 - `import type` 누락(3번 반복) → `apps/api/tsconfig.json`의 `verbatimModuleSyntax` (`01-3`). ESLint `consistent-type-imports`는 데코레이터 파일을 검사하지 않아 제외
+- 외부 호출에는 제한 시간을 명시 → `apps/api/CLAUDE.md` (`01-5`)
 
 **`01-2` 회고**
 - 실험용 커밋을 push하고 바로 되돌리면 `cancel-in-progress`가 실패 실행을 취소한다. 결과를 본 뒤에 되돌린다
@@ -248,6 +249,11 @@
 - "없어야 한다" 테스트는 기능이 통째로 빠져도 통과함 (`setupApp()` 순서 실험) → "있어야 한다" 테스트와 짝
 - Nest 12에 helmet과 같은 헤더를 내는 `app.useSecurityHeaders()`가 있음(실측 동일). 범용성 원칙으로 helmet 선택
 - PR #3을 만든 뒤 커밋 2개(import 수정, 리뷰 문서)를 push하지 않은 채 squash 머지됨 → 최신 main에서 후속 브랜치를 만들어 cherry-pick. 머지 전에 `git status -sb`의 ahead 수, PR 커밋 목록 끝과 로컬 HEAD를 맞춰 본다
+
+**`01-5` 회고**
+- 제한 시간 하나로는 부족했다. 접속 제한(5초)은 새 연결에만 적용되고, 이미 맺은 연결에서 DB가 멈추면 `/health/ready`가 20초 넘게 응답하지 않았다(리뷰에서 실측)
+- 로컬 검사는 `ci.yml`을 실행하지 않는다. 이미지 이름 오타(`postgrs`)는 초안과 비교해서 찾았다
+- W2에서 정할 것: E2E 파일은 동시에 실행되므로 같은 테스트 DB를 쓰는 데이터 격리 방법, 운영에서 `migrate deploy`를 실행할 때 필요한 `prisma` · `dotenv`가 devDependencies에 있는 점, keep-alive 연결 때문에 종료가 약 3.6초 걸리는 점과 플랫폼의 종료 대기 시간
 
 **승격 후보**
 - 컴포넌트에 색상 코드를 직접 쓰지 않기 → ESLint 규칙 (`01-6`)

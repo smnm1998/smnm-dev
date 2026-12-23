@@ -53,11 +53,12 @@ describe("createPinoHttpOptions", () => {
     expect(log.req?.id).toBe(requestId);
   });
 
-  it("헬스체크 요청은 기록하지 않는다", async () => {
-    const { server, logs } = createLoggedServer();
-
-    await request(server).get("/health");
-
-    expect(logs).toHaveLength(0);
-  });
+  it.each(["/health", "/health/ready"])(
+    "헬스체크 요청(%s)은 기록하지 않는다",
+    async (url) => {
+      const { server, logs } = createLoggedServer();
+      await request(server).get(url);
+      expect(logs).toHaveLength(0);
+    },
+  );
 });

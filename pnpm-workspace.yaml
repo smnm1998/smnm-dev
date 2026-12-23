@@ -3,3 +3,8 @@ packages:
   - "packages/*"
 
 engineStrict: true
+
+# 설치 스크립트 실행 여부 (pnpm은 허락한 패키지만 실행)
+allowBuilds:
+  "@prisma/engines": true
+  prisma: false
