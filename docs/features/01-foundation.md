@@ -37,7 +37,7 @@
 - [x] `01-2` `chore/01-2-ci`: CI, PR 템플릿, `main` 보호 (PR #2)
 - [x] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크 (PR #3, 후속 `chore/01-3-followup`)
 - [x] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared` (PR #5)
-- [ ] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E
+- [x] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E (PR #6)
 - [ ] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 토글
 - [ ] `01-7` `feat/01-7-layout`: 공통 레이아웃(헤더, 푸터)
 - [ ] `01-8` `docs/01-8-erd`: 전체 ERD 초안
@@ -160,7 +160,7 @@
 **수용 기준**
 - [x] `docker compose up -d` 후 api가 DB에 연결된다
 - [x] 테스트는 테스트 DB만 쓴다. 개발 DB 주소로 실행하면 시작하기 전에 멈춘다
-- [ ] CI에서 DB E2E가 통과한다
+- [x] CI에서 DB E2E가 통과한다
 - [x] 서버를 종료하면 DB 연결도 닫힌다
 
 **DB 변경**: 없음 (모델 없이 연결만)
