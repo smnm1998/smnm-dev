@@ -8,6 +8,8 @@ const LEVEL_BY_ENV = {
   production: "info",
 } as const;
 
+const HEALTH_PATHS = new Set(["/health", "/health/ready"]);
+
 export function createPinoHttpOptions(nodeEnv: Env["NODE_ENV"]): Options {
   return {
     level: LEVEL_BY_ENV[nodeEnv],
@@ -26,7 +28,7 @@ export function createPinoHttpOptions(nodeEnv: Env["NODE_ENV"]): Options {
       censor: "[Redacted]",
     },
     // 배포 플랫폼이 주기적으로 부르는 헬스체크는 기록하지 않음
-    autoLogging: { ignore: (req) => req.url === "/health" },
+    autoLogging: { ignore: (req) => HEALTH_PATHS.has(req.url ?? "") },
     // 개발 환경에서만 읽기 좋은 모양으로 바꿈. 변환은 워커 스레드에서 실행됨
     transport:
       nodeEnv === "development" ? { target: "pino-pretty" } : undefined,
