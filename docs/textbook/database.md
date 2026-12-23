@@ -101,7 +101,7 @@ db on : [{"ok":1}]     58ms
 | 풀 크기 | 물리 코어 수 × 2 + 1 | 10 |
 | 쉬는 연결 정리 | 300초 | 10초 |
 
-그대로 두면 DB가 응답하지 않을 때 요청이 끝없이 기다린다. `connectionTimeoutMillis: 5_000`을 넣자 5.06초 뒤 오류로 끝났다.
+그대로 두면 접속이 안 될 때 요청이 끝없이 기다린다. `connectionTimeoutMillis: 5_000`을 넣자 5.06초 뒤 오류로 끝났다. 이미 맺은 연결에는 적용되지 않는다('제한 시간' 절).
 
 <details><summary>Q. DB가 꺼져 있으면 서버도 죽어야 하지 않나?</summary>
 
@@ -153,4 +153,60 @@ WHERE application_name = 'shutdown_test';
 <details><summary>Q. 연결이 새는지(leak) 어떻게 확인하나?</summary>
 
 `pg_stat_activity`에서 연결 수가 요청이 끝난 뒤에도 줄지 않는지 본다. `application_name`을 붙여 두면 어느 서비스의 연결인지 알 수 있다.
+</details>
+
+---
+
+## 7. 제한 시간은 구간마다 따로다 (`01-5`)
+
+**코드**: [prisma.service.ts](../../apps/api/src/prisma/prisma.service.ts)
+
+외부에 요청할 때는 **상대가 영원히 답하지 않는 경우**를 정해 두어야 한다. DB 요청은 세 구간으로 나뉘고, 옵션도 따로다. `pg`의 기본값은 모두 무한 대기다.
+
+| 옵션 | 막는 상황 | 누가 끊나 |
+|---|---|---|
+| `connectionTimeoutMillis` | 새로 접속이 안 됨 | 서버(Node) |
+| `statement_timeout` | 쿼리가 너무 오래 걸림 | **DB** |
+| `query_timeout` | 연결은 있는데 DB가 답이 없음 | 서버(Node) |
+
+연결을 맺은 뒤 DB를 멈추거나(`docker pause`) 7초짜리 쿼리를 보낸 결과다. 제한은 3~4초로 두었다.
+
+| 설정 | DB가 멈춤 | 느린 쿼리 | 쿼리가 DB에 남나 |
+|---|---|---|---|
+| 접속 제한만 | **응답 없음** | 7초 뒤 성공 | – |
+| `statement_timeout` | **응답 없음** | 3초 뒤 취소 | 안 남음 |
+| `query_timeout` | 3초 뒤 오류 | 3초 뒤 오류 | **계속 실행됨** |
+| 둘 다 | 4초 뒤 오류 | 3초 뒤 취소 | 안 남음 |
+
+멈춘 DB는 스스로 취소할 수 없고, 서버가 포기해도 DB는 그 사실을 모른다. 그래서 둘을 함께 쓰고, DB가 먼저 취소하도록 `query_timeout`을 더 길게 둔다.
+
+<details><summary>Q. 접속 제한 시간을 뒀는데도 요청이 끝나지 않을 수 있나?</summary>
+
+그렇다. 풀에 있던 연결을 재사용하면 접속 단계를 건너뛰므로 그 제한이 적용되지 않는다. 쿼리 단계의 제한 시간이 따로 필요하다.
+</details>
+
+---
+
+## 8. raw SQL: 값은 파라미터로 보낸다 (`01-5`)
+
+**코드**: [database.e2e-spec.ts](../../apps/api/test/database.e2e-spec.ts) · [health.controller.ts](../../apps/api/src/health/health.controller.ts)
+
+`$queryRaw`는 함수 호출처럼 보이지 않지만 **태그 템플릿**이다. 문자열 조각과 `${값}`을 따로 받기 때문에, SQL에 값을 이어 붙이지 않고 파라미터로 보낼 수 있다.
+
+이름이 `a`, `b`인 두 줄에서 입력값 `x' OR '1'='1`로 찾은 결과다.
+
+```
+$queryRaw 태그 템플릿             []
+$queryRawUnsafe + 문자열 연결     [ { name: 'a' }, { name: 'b' } ]   ← 조건이 뚫림
+```
+
+문자열로 이어 붙이면 입력이 SQL 문법의 일부가 된다. 이것이 **SQL 인젝션**이다.
+
+**`count(*)`는 `bigint`로 온다.** JS의 `number`보다 큰 값을 담을 수 있어서다. 그대로 응답에 실으면 `Do not know how to serialize a BigInt`로 실패하므로 `count(*)::int`로 바꾼다.
+
+SQL 안의 이름은 타입 검사가 보지 않는다. `pg_stat_acitivity` 오타는 tsc와 ESLint를 통과하고 실제 DB에서 실패했다.
+
+<details><summary>Q. SQL 인젝션은 어떻게 막나?</summary>
+
+값을 SQL 문자열에 이어 붙이지 않고 파라미터로 보낸다. DB가 문장과 값을 따로 받으므로 값 안의 따옴표나 `OR`가 문법으로 해석되지 않는다.
 </details>

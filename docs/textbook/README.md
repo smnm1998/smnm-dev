@@ -17,7 +17,7 @@
 | [Node 런타임](node.md) | 이벤트 루프 · 환경변수 · 부팅 실패 · 로깅 · 우아한 종료 |
 | [HTTP와 보안](http-security.md) | 출처와 CORS · preflight · 보안 헤더 · 응답 증폭 |
 | [예외와 검증](errors-validation.md) | 예외 필터 · `Error.cause` · ValidationPipe · 오류 트리와 JSON Pointer · 쿼리는 문자열 |
-| [데이터베이스](database.md) | Docker · Prisma · 접속 주소 · 커넥션 풀 · 헬스체크 · `pg_stat_activity` |
+| [데이터베이스](database.md) | Docker · Prisma · 접속 주소 · 커넥션 풀 · 헬스체크 · `pg_stat_activity` · 제한 시간 · raw SQL |
 | [테스트](testing.md) | 단위와 E2E · 테스트 러너와 타입 · 포트 0 · spy와 mock · 변이 확인 · 환경 의존과 flaky |
 
 ## 여러 번 만난 원리
@@ -29,5 +29,6 @@
 | **조용한 실패가 가장 위험하다** | [스크립트 이름](tooling.md), [파일 패턴](tooling.md), [CORS 옵션](modules-types.md), [볼륨 경로](database.md) |
 | **문자열 `"false"`는 참이다** | [환경변수](node.md), [쿼리](errors-validation.md) |
 | **허용 목록이 금지 목록보다 안전하다** | [hook](tooling.md), [CORS](http-security.md), [`forbidNonWhitelisted`](errors-validation.md), [테스트 DB](testing.md) |
+| **캐시와 기본값은 확인하고 믿는다** | [Turborepo](tooling.md), [커넥션 풀](database.md), [제한 시간](database.md) |
 | **순서가 결과를 바꾼다** | [flat config](tooling.md), [클래스 필드](modules-types.md), [`instanceof`](modules-types.md), [미들웨어](nest.md), [종료](node.md), [이스케이프](errors-validation.md) |
-| **통과했다고 동작하는 것은 아니다** | [종료 코드](tooling.md), [테스트와 빌드](testing.md), [변이 확인](testing.md) |
+| **통과했다고 동작하는 것은 아니다** | [종료 코드](tooling.md), [테스트와 빌드](testing.md), [변이 확인](testing.md), [재생된 E2E 성공](tooling.md) |
