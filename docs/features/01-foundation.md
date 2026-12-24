@@ -74,7 +74,7 @@
 - [x] 변경 없이 `pnpm check`를 다시 실행하면 turbo 캐시를 쓴다
 
 **확인 필요**
-- ESLint 10과 `eslint-plugin-react`: 플러그인이 선언한 지원 범위는 9까지다. Next 공식 템플릿은 ESLint 10을 쓰므로 실제 동작은 `01-6`에서 확인한다
+- ESLint 10과 `eslint-plugin-react`: 플러그인이 선언한 지원 범위는 9까지다. Next 공식 템플릿은 ESLint 10을 쓰므로 실제 동작은 `01-6`에서 확인한다 → 확인함(2026-12-23): `eslint-config-next` 16.5.3으로 React, hooks, jsx-a11y 규칙이 모두 동작함. 설치할 때 peer 경고만 나옴
 
 **학습 포인트**: workspace와 패키지 경계, turbo 작업 그래프와 캐시, ESLint flat config
 
