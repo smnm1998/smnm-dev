@@ -46,7 +46,7 @@ smnm-blog/
 |---|---|---|
 | 렌더링 | **RSC + ISR + 온디맨드 재검증** | 글을 발행하면 Nest가 Next의 재검증 API를 호출 → `revalidateTag` |
 | 폴더 구조 | **기능 단위** (`features/post`, `features/comment`...) | FSD는 이 규모에 과함 |
-| 스타일 | **Tailwind** | Emotion은 RSC와 호환되지 않음 |
+| 스타일 | **Tailwind**. `styles` const 객체가 기본, 변형이 있는 부품은 **cva** | Emotion은 RSC와 호환되지 않음. 작성 방식의 이유는 `docs/decisions.md` 2026-12-24 |
 | UI 컴포넌트 | 📦 **shadcn/ui를 기본으로** + 🔧 **블로그 전용 컴포넌트는 직접 제작** | Button, Dialog 같은 기본 부품은 shadcn. PostCard, TOC, CommentThread, Editor 같은 도메인 컴포넌트는 직접 |
 | 다크모드 | 📦 **next-themes** | |
 | 서버 상태 | 공개 페이지는 **RSC fetch** / 관리자 화면과 댓글은 **TanStack Query** | 실무 표준 조합 |
