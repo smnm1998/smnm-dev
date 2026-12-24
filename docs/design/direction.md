@@ -39,6 +39,8 @@
 | `primary` | `#111111` | `#FAFAFA` | 버튼, 활성 상태, 진행 바 | `accent` |
 | `primary-foreground` | `#FFFFFF` | `#0F0F10` | primary 위의 글자 | `accent-fg` |
 | `code` | `#F7F7F7` | `#141416` | 코드 블록 배경 | `code-bg` |
+| `sun` | `#D94844` | `#D94844` | 테마 선택의 라이트 아이콘 (아이콘 전용, 대비 3:1 이상) | 2026-12-24 추가 |
+| `moon` | `#B88200` | `#EAB308` | 테마 선택의 다크 아이콘 (아이콘 전용, 대비 3:1 이상) | 2026-12-24 추가 |
 
 - shadcn 컴포넌트를 처음 가져올 때 그 컴포넌트가 쓰는 나머지 토큰(`accent`, `secondary`, `input`, `ring`, `destructive` 등)을 추가한다.
 - 코드 구문 강조 색은 토큰으로 두지 않는다. shiki의 GitHub 테마가 정한다 (`docs/decisions.md` 2026-12-11).

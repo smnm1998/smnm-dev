@@ -183,7 +183,7 @@
 - `apps/web`: Next 16, App Router, Tailwind v4
 - 디자인 토큰: `docs/design/direction.md` 6번 값을 CSS 변수로
 - 글꼴 직접 호스팅: Wanted Sans, JetBrains Mono, D2Coding (각 OFL 라이선스 파일 포함)
-- next-themes: 라이트 / 다크 토글
+- next-themes: 시스템, 라이트, 다크 중 선택 (2026-12-24 변경, 처음에는 라이트와 다크 토글)
 - `apps/web/CLAUDE.md`
 
 **수용 기준**
