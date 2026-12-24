@@ -2,7 +2,7 @@
   "name": "smnm-blog",
   "private": true,
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --ui=tui",
     "build": "turbo run build",
     "check": "turbo run lint typecheck test test:e2e",
     "format": "prettier --write .",
