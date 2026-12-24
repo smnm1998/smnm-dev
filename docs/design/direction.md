@@ -14,7 +14,7 @@
 - 헤더 메뉴는 유지. aside로 세부 분류를 나눌지는 검토 중
 - 진행 방식: **목업 → 피드백 → 수정 반복**, 얼추 맞으면 구현과 병행
 - 목업 캔버스: https://claude.ai/artifact/PTnr3eSGKnVyH9kkWnP7fR (v1: 팔레트 4종, 글 상세 페이지)
-- **팔레트: Mono Ink / 본문 글꼴: Wanted Sans** 확정. 코드 글꼴은 미정(기본안: JetBrains Mono + D2Coding)
+- **팔레트: Mono Ink / 본문 글꼴: Wanted Sans** 확정. 코드 글꼴: JetBrains Mono + D2Coding(한글)
 
 ### 목업 v1.1 피드백 반영 (2026-12-11)
 - **코드 블록에는 컬러 구문 강조 테마를 적용**한다 (무채색 페이지 + 색이 있는 코드 블록). 후보: GitHub / One / Vitesse / Mono. 대비 4.5:1에 맞게 보정한 값 사용
