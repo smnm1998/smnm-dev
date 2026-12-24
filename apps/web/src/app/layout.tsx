@@ -3,6 +3,7 @@ import "./globals.css";
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ThemeProvider } from "next-themes";
 
 export const metadata: Metadata = {
   title: { default: "smnm", template: "%s | smnm" },
@@ -11,8 +12,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko">
-      <body className="bg-background text-foreground">{children}</body>
+    <html lang="ko" suppressHydrationWarning>
+      <body className="bg-background text-foreground">
+        <ThemeProvider attribute="class">{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
