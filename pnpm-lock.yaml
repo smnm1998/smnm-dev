@@ -303,6 +303,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@fontsource-variable/jetbrains-mono':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/d2coding':
+        specifier: 5.2.1
+        version: 5.2.1
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.21)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -312,6 +318,9 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      wanted-sans:
+        specifier: 1.0.3
+        version: 1.0.3
     devDependencies:
       '@repo/config':
         specifier: workspace:*
@@ -537,6 +546,12 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+
+  '@fontsource/d2coding@5.2.1':
+    resolution: {integrity: sha512-qT+E92IlQwhtxPWonHlQZR7Ox30QR+91J4bIZwV9WfncpMXB39/sk8vID8g3D68MNM81isIz5Pg7X80bMFUOEA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4122,6 +4137,9 @@ packages:
       jsdom:
         optional: true
 
+  wanted-sans@1.0.3:
+    resolution: {integrity: sha512-YU+mQRJMc97zMGFmxFjOvjdrF5Hi2zagc69bNP9n//i77Dlf9AWGfziZWYKdhQzPK5tw+e0iHcjLrZXDatxRTQ==}
+
   which-boxed-primitive@1.1.1:
     resolution: {integrity: sha512-TbX3mj8n0odCBFVlY8AxkqcHASw3L60jIuF8jFP78az3C2YhmGvqbHBpAjTRH2/xqYunrJ9g1jSyjCjpoWzIAA==}
     engines: {node: '>= 0.4'}
@@ -4391,6 +4409,10 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+
+  '@fontsource/d2coding@5.2.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -8035,6 +8057,8 @@ snapshots:
       '@types/node': 26.6.12
     transitivePeerDependencies:
       - msw
+
+  wanted-sans@1.0.3: {}
 
   which-boxed-primitive@1.1.1:
     dependencies:

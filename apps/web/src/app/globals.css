@@ -40,4 +40,6 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-code: var(--code);
+  --font-sans: "Wanted Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "D2Coding", ui-monospace, monospace;
 }
