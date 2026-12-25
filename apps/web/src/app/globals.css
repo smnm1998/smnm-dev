@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* dark: 변형이 OS 설정이 아니라 html의 dark 클래스를 따르게 함 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 값: 테마마다 바뀌는 실제 색 */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #111111;
+  --muted: #f5f5f5;
+  --muted-foreground: #5c5c5c;
+  --border: #e5e5e5;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --code: #f7f7f7;
+  --sun: #d94844;
+  --moon: #b88200;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f0f10;
+  --foreground: #ededed;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --primary: #fafafa;
+  --primary-foreground: #0f0f10;
+  --code: #141416;
+  --sun: #d94844;
+  --moon: #eab308;
+}
+
+/* 연결: Tailwind가 bg-*, text-*, border-* 클래스를 만들 이름 */
+@theme inline {
+  /* 기본 팔레트(red-500, white 등)를 지워서 토큰만 쓸 수 있게 함 */
+  --color-*: initial;
+  --color-sun: var(--sun);
+  --color-moon: var(--moon);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-code: var(--code);
+  --font-sans: "Wanted Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "D2Coding", ui-monospace, monospace;
+}

@@ -1,0 +1,16 @@
+/* 본문: 한글을 92조각으로 나눈 가변 글꼴 (굵기 400~1000) */
+@import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
+
+/* 코드: 영문과 숫자 (굵기 100~800) */
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/* 코드: 한글만. 1.7MB라서 코드에 한글이 있는 페이지에서만 받게 함 */
+@font-face {
+  font-family: "D2Coding";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/d2coding/files/d2coding-korean-400-normal.woff2")
+    format("woff2");
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3;
+}

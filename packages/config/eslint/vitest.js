@@ -6,7 +6,13 @@ import { defineConfig } from "eslint/config";
  * 테스트를 쓰는 앱의 eslint.config.js에서 base 뒤에 붙임
  */
 export default defineConfig({
-  files: ["**/*.spec.ts", "**/*.e2e-spec.ts", "**/*.test.ts", "**/*.test.tsx"],
+  files: [
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "**/*.e2e-spec.ts",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+  ],
   plugins: { vitest },
   rules: {
     ...vitest.configs.recommended.rules,

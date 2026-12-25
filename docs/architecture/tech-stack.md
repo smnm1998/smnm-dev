@@ -45,8 +45,8 @@ smnm-blog/
 | 항목 | 결정안 | 이유 |
 |---|---|---|
 | 렌더링 | **RSC + ISR + 온디맨드 재검증** | 글을 발행하면 Nest가 Next의 재검증 API를 호출 → `revalidateTag` |
-| 폴더 구조 | **기능 단위** (`features/post`, `features/comment`...) | FSD는 이 규모에 과함 |
-| 스타일 | **Tailwind** | Emotion은 RSC와 호환되지 않음 |
+| 폴더 구조 | **기능 단위 3층**: `app` → `features/<기능>` → `components/ui`, `lib`. 기능끼리는 직접 import하지 않음 | FSD는 이 규모에 과함. 세부 규칙은 `docs/decisions.md` 2026-12-24 |
+| 스타일 | **Tailwind**. `styles` const 객체가 기본, 변형이 있는 부품은 **cva** | Emotion은 RSC와 호환되지 않음. 작성 방식의 이유는 `docs/decisions.md` 2026-12-24 |
 | UI 컴포넌트 | 📦 **shadcn/ui를 기본으로** + 🔧 **블로그 전용 컴포넌트는 직접 제작** | Button, Dialog 같은 기본 부품은 shadcn. PostCard, TOC, CommentThread, Editor 같은 도메인 컴포넌트는 직접 |
 | 다크모드 | 📦 **next-themes** | |
 | 서버 상태 | 공개 페이지는 **RSC fetch** / 관리자 화면과 댓글은 **TanStack Query** | 실무 표준 조합 |
@@ -127,6 +127,7 @@ main ─────●──────────●────────
 | 작업 관리 | 큰 기능 = 명세 하나(`docs/features/`), 명세를 티켓으로 분할. 주차별 진척은 `docs/roadmap.md`와 명세 체크박스로 관리 (Issues, Milestone 미사용) |
 | PR | **티켓 하나에 PR 하나** (기능 단위, 하루 안팎 분량). 제목 끝에 `[03-2]`. PR 안에서는 잘게 커밋. PR 템플릿(작업 내용 / 학습 포인트 / 테스트 / 스크린샷). 최종 평가를 PR 단위로 진행 |
 | 머지 | **Squash merge**. 커밋 메시지는 Conventional Commits 형식 |
+| 커밋과 PR 제목 | 무엇을 했는지 드러나는 말로 끝낸다: 구축, 설계, 구현, 적용, 추가, 수정, 배포, 완료, 실측, 기록 등. 대상 이름만 적고 끝내지 않는다. 가운뎃점(U+00B7)은 쓰지 않고 쉼표나 "와/과"로 잇는다. 예: `Next 16 뼈대` (X) → `Next 16 뼈대 구축` (O) |
 | 미리보기 | Vercel이 PR마다 미리보기 URL을 자동 생성 |
 | 릴리스 | 주차가 끝날 때 `v0.1.0`, `v0.2.0`... 태그 → 진행 상황 회고 |
 

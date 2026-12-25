@@ -66,7 +66,7 @@ disable-model-invocation: true
 - 🔴가 남아 있으면 PR을 만들지 않는다.
 - 리뷰 중에 바뀐 문서(`ques-log.md`, `docs/textbook/`, 명세 등)가 있으면 PR 전에 커밋하라고 커밋 메시지와 함께 안내한다.
 - 제목과 본문을 먼저 보여주고, 승인받으면 push와 `gh pr create`를 실행한다. **머지는 사용자가 GitHub에서 한다.**
-  - 제목: `<type>(<scope>): <요약> [<티켓ID>]`
+  - 제목: `<type>(<scope>): <요약> [<티켓ID>]`. 끝맺음은 `docs/architecture/tech-stack.md` 5번의 "커밋과 PR 제목" 규칙을 따른다
   - 본문: `.github/pull_request_template.md`를 읽고 그 섹션 순서를 따른다. 템플릿에 없는 "리뷰 결과"(수용 기준 표, 남은 🟡 · ⚪)만 명세 링크 앞에 추가한다. 형식을 이 스킬에 따로 적지 않는다.
 - PR이 이미 열려 있으면 새로 만들지 않고, 본문에 리뷰 결과를 추가하는 변경만 보여주고 승인받아 `gh pr edit`로 반영한다.
 - 명세의 해당 티켓 줄에 PR 번호를 적는다.

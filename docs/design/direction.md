@@ -14,7 +14,7 @@
 - 헤더 메뉴는 유지. aside로 세부 분류를 나눌지는 검토 중
 - 진행 방식: **목업 → 피드백 → 수정 반복**, 얼추 맞으면 구현과 병행
 - 목업 캔버스: https://claude.ai/artifact/PTnr3eSGKnVyH9kkWnP7fR (v1: 팔레트 4종, 글 상세 페이지)
-- **팔레트: Mono Ink / 본문 글꼴: Wanted Sans** 확정. 코드 글꼴은 미정(기본안: JetBrains Mono + D2Coding)
+- **팔레트: Mono Ink / 본문 글꼴: Wanted Sans** 확정. 코드 글꼴: JetBrains Mono + D2Coding(한글)
 
 ### 목업 v1.1 피드백 반영 (2026-12-11)
 - **코드 블록에는 컬러 구문 강조 테마를 적용**한다 (무채색 페이지 + 색이 있는 코드 블록). 후보: GitHub / One / Vitesse / Mono. 대비 4.5:1에 맞게 보정한 값 사용
@@ -27,21 +27,23 @@
 
 ## 6. 확정 디자인 토큰 (Mono Ink)
 
-| 토큰 | Light | Dark | 용도 |
-|---|---|---|---|
-| `bg` | `#FFFFFF` | `#0F0F10` | 페이지 배경 |
-| `surface` | `#F5F5F5` | `#18181B` | 태그, 콜아웃, 활성 메뉴 배경 |
-| `code-bg` | `#F7F7F7` | `#141416` | 코드 블록 배경 |
-| `text` | `#111111` | `#EDEDED` | 본문 |
-| `muted` | `#5C5C5C` | `#A1A1AA` | 메타 정보, 보조 텍스트 (대비 4.5:1 이상) |
-| `border` | `#E5E5E5` | `#27272A` | 구분선, 테두리 |
-| `accent` | `#111111` | `#FAFAFA` | 버튼, 활성 상태, 진행 바 |
-| `accent-fg` | `#FFFFFF` | `#0F0F10` | accent 위의 글자 |
-| `code-keyword` | `#111111` (굵게) | `#FAFAFA` (굵게) | |
-| `code-string` | `#5C5C5C` | `#A1A1AA` | |
-| `code-comment` | `#6B6B6B` | `#8B8B94` | |
+이름은 shadcn/ui의 규칙을 따른다 (2026-12-24 변경, 값은 그대로). 코드에서는 `bg-muted`, `text-muted-foreground`처럼 쓴다.
 
-⚠️ 코드 하이라이팅을 무채색으로만 하면 구분이 약할 수 있다. shiki 테마를 정할 때 다시 검토한다 (예: 코드 블록에만 절제된 색을 허용할지).
+| 토큰 | Light | Dark | 용도 | 이전 이름 |
+|---|---|---|---|---|
+| `background` | `#FFFFFF` | `#0F0F10` | 페이지 배경 | `bg` |
+| `foreground` | `#111111` | `#EDEDED` | 본문 글자 | `text` |
+| `muted` | `#F5F5F5` | `#18181B` | 태그, 콜아웃, 활성 메뉴 배경 | `surface` |
+| `muted-foreground` | `#5C5C5C` | `#A1A1AA` | 메타 정보, 보조 글자 (대비 4.5:1 이상) | `muted` |
+| `border` | `#E5E5E5` | `#27272A` | 구분선, 테두리 | `border` |
+| `primary` | `#111111` | `#FAFAFA` | 버튼, 활성 상태, 진행 바 | `accent` |
+| `primary-foreground` | `#FFFFFF` | `#0F0F10` | primary 위의 글자 | `accent-fg` |
+| `code` | `#F7F7F7` | `#141416` | 코드 블록 배경 | `code-bg` |
+| `sun` | `#D94844` | `#D94844` | 테마 선택의 라이트 아이콘 (아이콘 전용, 대비 3:1 이상) | 2026-12-24 추가 |
+| `moon` | `#B88200` | `#EAB308` | 테마 선택의 다크 아이콘 (아이콘 전용, 대비 3:1 이상) | 2026-12-24 추가 |
+
+- shadcn 컴포넌트를 처음 가져올 때 그 컴포넌트가 쓰는 나머지 토큰(`accent`, `secondary`, `input`, `ring`, `destructive` 등)을 추가한다.
+- 코드 구문 강조 색은 토큰으로 두지 않는다. shiki의 GitHub 테마가 정한다 (`docs/decisions.md` 2026-12-11).
 
 ---
 

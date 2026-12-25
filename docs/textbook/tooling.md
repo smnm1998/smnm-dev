@@ -2,7 +2,7 @@
 
 [차례](README.md)
 
-## 1. Turborepo: 작업 그래프와 캐시 (`01-1`, `01-5`)
+## 1. Turborepo: 작업 그래프와 캐시 (`01-1`, `01-5`, `01-6`)
 
 **코드**: [turbo.json](../../turbo.json) · [package.json](../../package.json)
 
@@ -18,9 +18,10 @@ Turborepo는 패키지마다 있는 같은 이름의 스크립트를 찾아 **�
 
 **캐시 원리**: 소스, 설정, 의존성으로 해시를 만든다. 같은 해시가 있으면 실행하지 않고 저장된 결과를 보여 준다.
 
-여기서 나오는 함정이 세 가지 있다.
+여기서 나오는 함정이 네 가지 있다.
 - **해시에 안 들어간 변경은 무시된다.** 처음에 `lint`를 `{}`로 두었더니 공용 ESLint 규칙을 바꿔도 다른 패키지는 옛 캐시를 썼다. `^build`를 넣자 의존하는 패키지의 변경이 해시에 들어갔다.
 - **`outputs`를 빠뜨리면** "성공했다고 나오는데 파일이 없는" 상태가 된다.
+- **`outputs`를 넓게 잡으면** 필요 없는 파일까지 캐시에 쌓인다. `.next/**`에는 개발 서버의 결과(`.next/dev`)도 들어 있어서, 20MB짜리 파일을 넣어 보니 캐시가 5MB에서 24MB로 늘었다.
 - **외부 상태는 해시에 없다.** DB를 끄고 E2E를 돌렸더니 이전 성공 14개가 8ms 만에 재생됐다. 같은 입력에 항상 같은 결과가 나오는 작업만 캐시하고, DB에 기대는 `test:e2e`는 `"cache": false`로 둔다.
 
 스크립트 이름을 틀리면 turbo는 그 패키지를 **조용히 건너뛴다**. `generate`를 `generated`로 적었을 때 에러가 나지 않았다.
@@ -71,9 +72,9 @@ error TS2307: Cannot find module '@repo/shared' or its corresponding type declar
 
 ---
 
-## 3. ESLint: 실행하지 않고 코드를 검사하기 (`01-1`, `01-3`)
+## 3. ESLint: 실행하지 않고 코드를 검사하기 (`01-1`, `01-3`, `01-6`)
 
-**코드**: [packages/config/eslint/base.js](../../packages/config/eslint/base.js) · [packages/config/eslint/vitest.js](../../packages/config/eslint/vitest.js)
+**코드**: [packages/config/eslint/base.js](../../packages/config/eslint/base.js) · [packages/config/eslint/vitest.js](../../packages/config/eslint/vitest.js) · [apps/web/eslint.config.js](../../apps/web/eslint.config.js)
 
 ESLint는 코드를 **실행하지 않고** 읽기만 한다. 이것이 **정적 분석**이다. 먼저 코드를 **AST**(추상 구문 트리)로 바꾼다. `it.only("...", fn)`은 이렇게 된다.
 
@@ -86,6 +87,8 @@ CallExpression                  ← 함수 호출
 ```
 
 규칙은 "이런 모양의 노드를 만나면 보고하라"는 함수다. `no-focused-tests`는 속성 이름이 `only`인 호출을 찾는다.
+
+**선택자**로 노드를 고르면 플러그인 없이 규칙을 만들 수 있다(`no-restricted-syntax`). `JSXAttribute[name.name="style"] Literal[value=/#[0-9a-f]{6}/]`은 "`style` 속성 안에 있는, 색상 코드가 든 문자열"이다. 글자만 찾는 grep과 달리 **위치**를 조건으로 쓴다. `#`이 든 문자열을 모두 막았더니 `href="#add"` 같은 정상 코드가 걸렸다.
 
 **타입 기반 규칙**은 AST만으로 부족하다. `no-floating-promises`는 "이 표현식이 Promise인가?"를 TypeScript에게 물어본다. 그래서 `projectService`로 tsconfig를 연결하고, 그만큼 느리다.
 
