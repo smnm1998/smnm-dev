@@ -38,7 +38,7 @@
 - [x] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크 (PR #3, 후속 `chore/01-3-followup`)
 - [x] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared` (PR #5)
 - [x] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E (PR #6)
-- [ ] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 토글
+- [x] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 선택
 - [ ] `01-7` `feat/01-7-layout`: 공통 레이아웃(헤더, 푸터)
 - [ ] `01-8` `docs/01-8-erd`: 전체 ERD 초안
 
@@ -187,10 +187,10 @@
 - `apps/web/CLAUDE.md`
 
 **수용 기준**
-- [ ] 첫 방문은 OS 설정을 따르고, 토글로 바꾼 값은 새로고침해도 유지된다
-- [ ] 새로고침할 때 테마가 깜빡이지 않는다
-- [ ] 색은 토큰으로만 쓴다 (컴포넌트에 색상 코드를 직접 쓰지 않음)
-- [ ] 글꼴을 외부 서버에서 받지 않는다
+- [x] 첫 방문은 OS 설정을 따르고, 토글로 바꾼 값은 새로고침해도 유지된다
+- [x] 새로고침할 때 테마가 깜빡이지 않는다
+- [x] 색은 토큰으로만 쓴다 (컴포넌트에 색상 코드를 직접 쓰지 않음)
+- [x] 글꼴을 외부 서버에서 받지 않는다
 
 **학습 포인트**: 서버 컴포넌트와 클라이언트 컴포넌트의 경계, hydration 불일치와 테마 깜빡임의 원인, Tailwind v4 `@theme`
 
@@ -235,6 +235,8 @@
 - api 작업 규칙(`.js` 확장자, `import type` 기준, `ConfigService`, `setupApp()`, 테스트 짝 맞추기) → `apps/api/CLAUDE.md` (`01-3`)
 - `import type` 누락(3번 반복) → `apps/api/tsconfig.json`의 `verbatimModuleSyntax` (`01-3`). ESLint `consistent-type-imports`는 데코레이터 파일을 검사하지 않아 제외
 - 외부 호출에는 제한 시간을 명시 → `apps/api/CLAUDE.md` (`01-5`)
+- 컴포넌트에 색상 코드를 직접 쓰지 않기, import 방향 → `apps/web/eslint.config.js` (`01-6`)
+- web 작업 규칙(브라우저로 확인할 것, 서버와 클라이언트 경계, 완성된 클래스 이름, 테스트 방식) → `apps/web/CLAUDE.md` (`01-6`)
 
 **`01-2` 회고**
 - 실험용 커밋을 push하고 바로 되돌리면 `cancel-in-progress`가 실패 실행을 취소한다. 결과를 본 뒤에 되돌린다
@@ -255,5 +257,9 @@
 - 로컬 검사는 `ci.yml`을 실행하지 않는다. 이미지 이름 오타(`postgrs`)는 초안과 비교해서 찾았다
 - W2에서 정할 것: E2E 파일은 동시에 실행되므로 같은 테스트 DB를 쓰는 데이터 격리 방법, 운영에서 `migrate deploy`를 실행할 때 필요한 `prisma` · `dotenv`가 devDependencies에 있는 점, keep-alive 연결 때문에 종료가 약 3.6초 걸리는 점과 플랫폼의 종료 대기 시간
 
-**승격 후보**
-- 컴포넌트에 색상 코드를 직접 쓰지 않기 → ESLint 규칙 (`01-6`)
+**`01-6` 회고**
+- tsc와 ESLint를 통과하고 브라우저에서만 드러난 실수가 세 번 있었다: `page.tsx`에 넣은 글꼴 CSS, `<body>` 누락, 다른 이름으로 자동 완성된 `suppressHydrationWarning`. 화면 작업은 빌드와 브라우저 확인까지가 검사다
+- 공용 테스트 규칙의 대상에 `*.spec.tsx`가 빠져 있어 `it.only`가 통과했다. 새 확장자를 쓰기 시작하면 검사 대상 패턴부터 확인한다
+- Next 16은 개발 서버 결과를 `.next/dev`에 두는데 turbo의 build 캐시가 이것까지 담고 있었다(리뷰에서 실측)
+- `01-7`에서 할 것: 404 페이지는 아직 Next 기본 화면이라 글꼴이 시스템 글꼴로 나온다
+- 배포 전(W2)에 정할 것: web 응답에 보안 헤더(`X-Content-Type-Options`, `frame-ancestors` 등)가 없다. api는 helmet이 붙인다
