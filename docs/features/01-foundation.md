@@ -38,7 +38,7 @@
 - [x] `01-3` `feat/01-3-nest-bootstrap`: Nest 뼈대, 환경변수 검증, 로깅, 헬스체크 (PR #3, 후속 `chore/01-3-followup`)
 - [x] `01-4` `feat/01-4-exception-filter`: 전역 예외 필터(RFC 9457), 요청 검증, `packages/shared` (PR #5)
 - [x] `01-5` `feat/01-5-prisma`: 로컬 DB, Prisma 연결, 실제 DB E2E (PR #6)
-- [x] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 선택
+- [x] `01-6` `feat/01-6-web-bootstrap`: Next 뼈대, 디자인 토큰, 글꼴, 테마 선택 (PR #7)
 - [ ] `01-7` `feat/01-7-layout`: 공통 레이아웃(헤더, 푸터)
 - [ ] `01-8` `docs/01-8-erd`: 전체 ERD 초안
 
